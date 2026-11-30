@@ -187,6 +187,10 @@ def main() -> int:
     docs = root / "docs"
     errors: list[str] = []
 
+    for language_root in (docs, docs / "zh"):
+        if (language_root / "architecture/linxcore").exists():
+            _error(errors, f"retired implementation mirror in {language_root.relative_to(root)}")
+
     _check_retired_surfaces(root, errors)
     _check_generated_image_links(root, errors)
     _check_asciidoc_includes(root, errors)

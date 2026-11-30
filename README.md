@@ -73,7 +73,7 @@ linx-isa/
 ├── compiler/              # LLVM submodule (linx-isa target)
 ├── emulator/              # QEMU submodule (linx-isa emulation)
 ├── kernel/                # Linux kernel submodule
-├── rtl/                   # LinxCore RTL submodule
+├── rtl/                   # Internal pinned implementation dependency
 ├── lib/                   # Standard libraries (glibc, musl)
 │   ├── glibc/
 │   └── musl/
@@ -108,7 +108,6 @@ linx-isa/
 | `compiler/llvm` | [LinxISA/llvm-project](https://github.com/LinxISA/llvm-project) | LLVM-based compiler for Linx |
 | `emulator/qemu` | [LinxISA/qemu](https://github.com/LinxISA/qemu) | QEMU-based emulator |
 | `kernel/linux` | [LinxISA/linux](https://github.com/LinxISA/linux) | Linux kernel port |
-| `rtl/LinxCore` | [LinxISA/LinxCore](https://github.com/LinxISA/LinxCore) | RTL implementation |
 | `tools/pyCircuit` | [LinxISA/pyCircuit](https://github.com/LinxISA/pyCircuit) | ISA reference model |
 | `tools/Linx-TileOP-API` | [LinxISA/Linx-TileOP-API](https://github.com/LinxISA/Linx-TileOP-API) | Linx v0.58 tile-operation API |
 | `lib/glibc` | [LinxISA/glibc](https://github.com/LinxISA/glibc) | GNU C Library port |

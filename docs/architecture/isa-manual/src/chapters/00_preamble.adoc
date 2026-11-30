@@ -54,7 +54,6 @@ The LinxISA project maintains alignment between:
 * The machine-readable catalog (`isa/v0.58/linxisa-v0.58.json`)
 * The LLVM backend (`compiler/llvm/llvm/lib/Target/Linx/`)
 * The QEMU emulator (`emulator/qemu/target/linx/`)
-* The LinxCore architecture contract (`docs/architecture/linxcore/`)
 * This manual
 
 This manual focuses on:

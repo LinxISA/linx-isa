@@ -33,8 +33,6 @@ OPE 不再定义第二套嵌套 IFU。core-level IFU 唯一拥有解耦 I-SIDE/B
 最多四条并完成完整译码。OPE 接收 D1/D2/D3 group 原子接纳后的
 decoded/renamed uop；它不接收块头后再从 micro-PC 重新取四条指令。
 
-规范见 [LinxCore IFU 架构](../architecture/linxcore/ifu.md)。
-
 ### DEC 与 DISP
 **DEC** 是 core D1/D2 decode-group 路径。D1 对四条固定 64-bit 指令做
 完整译码；D2 计算资源需求和 boundary ownership。

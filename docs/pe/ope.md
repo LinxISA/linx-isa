@@ -35,8 +35,6 @@ cycle for full decode. OPE receives admitted decoded/renamed uops after the
 D1/D2/D3 group contract; it does not receive a block header and fetch another
 four-instruction stream from a micro-PC.
 
-See [LinxCore IFU Architecture](../architecture/linxcore/ifu.md).
-
 ### DEC and DISP
 **DEC** is the core D1/D2 decode-group path. D1 performs full decode on four
 fixed 64-bit instructions; D2 computes resource demand and boundary ownership.

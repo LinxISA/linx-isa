@@ -6,8 +6,8 @@
   "normative_language": "en",
   "pages": {
     "architecture/README.md": {
-      "source_sha256": "c882849ec1b889371936ddfc38ce310c6a794ccb1a8a4092a22ad550e0a788af",
-      "translation_sha256": "79cfe927ec89e29d0559d0621303dcc74df1b1f8de9b7ba6d8f1a5110e57e0f4"
+      "source_sha256": "40920dc905e6563c0ea6e29bdbe73ad1a23641da99f6a26e7e0ca977cffbe4c7",
+      "translation_sha256": "c9bce2ddbdb47dac936a19eb5d2c1a24a561f15814e9faee3b0c112fd77f084e"
     },
     "architecture/isa-manual/README.md": {
       "source_sha256": "4729f9214f3fd59a90f4fd7a3e3f2dc3a369825261205e60389887545b8301b0",
@@ -21,40 +21,12 @@
       "source_sha256": "9871dd404ded3b2c153658a87de91a2d87554116bb3087806ba253e3a7c11387",
       "translation_sha256": "595ae868408d985c480878d54163159c139df782fa26c289bcd7453a1c44510f"
     },
-    "architecture/linxcore/ifu.md": {
-      "source_sha256": "c53e8a6f6a732b18cfd6e7db07b47e6674e66e1ddc25260d753fbc854de589cf",
-      "translation_sha256": "d96ccba71a1a91d0512c15a1c7d457761aff53cf9f0e4045679ad95154ec161f"
-    },
-    "architecture/linxcore/interfaces.md": {
-      "source_sha256": "226a689c7a5415a23e10b5e22eb790deb4818998caea46ea6976efccad17c67c",
-      "translation_sha256": "cbb38e387779fef27254d476bc55188a073516aaa8e8dc03d3c86830820d1299"
-    },
-    "architecture/linxcore/microarchitecture.md": {
-      "source_sha256": "2778e6aec4174ba20579bff53fe7283a57a252f11fffe139ad77161fcce5b320",
-      "translation_sha256": "4a11ed332af66a1c46452d7d46adba7de2a3b2b3d1ea2c000d4f6d664ec65abc"
-    },
-    "architecture/linxcore/module-catalog.md": {
-      "source_sha256": "315ce8486b0c35ff44d23103704e0bb98f89e3f01357f037e1158da4fcf1e1e8",
-      "translation_sha256": "bc1daeb2d16008fb3e9bc16496881ada890feb65bd44e8c9f141ba79460e3507"
-    },
-    "architecture/linxcore/overview.md": {
-      "source_sha256": "07731853ed7c9e8cddeee7738876e277ee17d469b98e201b2a1b34aabc64e9ed",
-      "translation_sha256": "96c1cbb18ce83da43fa5b2bae5f719f57d45ce23572c0f111f0dacaf495c4acb"
-    },
-    "architecture/linxcore/pipeline-stage-catalog.md": {
-      "source_sha256": "8f3cd2f7bfd3ebbb363e4128997198f5f03ae1e06bf3351dcaff7048f0b5b87c",
-      "translation_sha256": "371621400575aff6adfa8643ef8930aa4d3668cc878c18d8bcf38fd0f69e4a22"
-    },
-    "architecture/linxcore/verification-matrix.md": {
-      "source_sha256": "73136e5854fae4654fe4c1a413aaa81ccc213fdeac306dd91d01b5387723a2d1",
-      "translation_sha256": "3e26fa9c26009f645a503a874a86a251769b727628af649e38748164274463d7"
-    },
     "architecture/research/linx-simt-alt-compiler-gap-analysis.md": {
       "source_sha256": "fdc0d71b16ff7030d91ec756b52690072a6288bd70ed5f1547f8e5d901875e2e",
       "translation_sha256": "01f410e30bb831b3d5ed1c2fd7f6dead644c4978612e91487fc12e6a6e11a208"
     },
     "architecture/v0.58-architecture-contract.md": {
-      "source_sha256": "a890090d0280b63d74d7057273a7fdfd7aaef4f120cefb6c876364d4369f8ecf",
+      "source_sha256": "967ff95dd9d04697e8e48fa4db10cb47a4de578a355d67920b058917cbf1fe49",
       "translation_sha256": "2d588dd5ab6a94ee09adbe4859711fee3889e7cb2a1f7d7efb420e0b304f894f"
     },
     "architecture/v0.59.1-pto-alignment.md": {
@@ -193,14 +165,6 @@
       "source_sha256": "0b6536aaed52a150115f764d72df8f9ae12d38ae6925ba67f7f272fecc552c24",
       "translation_sha256": "dc9c3f684593e11c9748059632d28f1ae63f1f7af7ce550531f593d1b1d89c95"
     },
-    "bcc/bifu.md": {
-      "source_sha256": "3aa537ba6232e1711ee0f693b154edd893d896b44d6deeb1c515f52f3737a7d8",
-      "translation_sha256": "726aeade217b281cd6711fecb1b5f32f55516c999c14b32cc7656bd9efe47e51"
-    },
-    "bcc/bp.md": {
-      "source_sha256": "8091138af3711dd6414757654627d49699564d9da4309538c868a6f9c11af771",
-      "translation_sha256": "81ffe0a1e9d0c27c6b7d735de31814aaba62dbfcc7f175f754fd9557e6f02bc8"
-    },
     "bcc/bren.md": {
       "source_sha256": "c14bade24fbdf9184e3e0594ec16d6d442647027baa1788b0d59dc9a846a748d",
       "translation_sha256": "8436d14a064cb924132caff320f0d2892abb17851561bb6d2a650133b94a82aa"
@@ -212,10 +176,6 @@
     "bcc/brob.md": {
       "source_sha256": "98a086b0b15fc92acfca86f1b935aa8ba0bcc6fbeeedc72b136134219e5296f4",
       "translation_sha256": "56a22c852c01a796281c4b04ab6128465c1af9f2ff0db3b0d7e9e481ab704e3e"
-    },
-    "bcc/overview.md": {
-      "source_sha256": "7c80305ebb3b438ce041c0f38bb0cfdc451db2b92cba883775c72e5d05d97349",
-      "translation_sha256": "ac906ca7fa565897747fdbf2117a393755580598746e0eda25389d8010039650"
     },
     "bringup/ALIGNMENT_MATRIX.md": {
       "source_sha256": "c90090c6998637b89a05e6252500fdea93d239794aab10c78993ae6262028791",
@@ -674,7 +634,7 @@
       "translation_sha256": "16bb434410d480303055fd4b6fee8c27336ebdc108dd697b0ab272dfc3aec335"
     },
     "index.md": {
-      "source_sha256": "30c428266081223ad6970c75f8abb622328b12c43ce76ea8453dff89009c7e76",
+      "source_sha256": "65d764e327085c9ac4291a84123d2afb8077a4ca398ca48e51e8194896332b81",
       "translation_sha256": "a904f3512a43a4ea2cbcfb78dd6f283025749dfe3029e2f05be6928dc11c455b"
     },
     "isa/arch/acr.md": {
@@ -7718,16 +7678,12 @@
       "translation_sha256": "1b6ce93496c4842eaaf65a6125be452676fd4b2c5535a9c6439db6eca6551a46"
     },
     "isa/model/BCC.md": {
-      "source_sha256": "ebe624155096b32647680b44fd1ad362d2c88fa80b8a0784985e6090ab8c7919",
-      "translation_sha256": "8e41a55fcee97580a449370a962a9215a5a59dddd9a70035637335af61a0619b"
+      "source_sha256": "94dcd5587b2ec6371df5a793a9056f59a004f1aea048dabcb09bd35ef2041a4b",
+      "translation_sha256": "48866fd9e42751a65c479709ffb01c0800ab331e8d55b320c01854e5b071291d"
     },
     "isa/model/BCTRL.md": {
       "source_sha256": "4fda0749171dab0abdeb8552d7c3e3108620991d144afd97ef6a15006808d92c",
       "translation_sha256": "268142a7b7a8d44941888105108a9721e553f90835f89da99b183195326d21b0"
-    },
-    "isa/model/BIFU.md": {
-      "source_sha256": "ec46eb10d1905a80ce76547dd9dc62c43c18f697ebb7b60c99819b88e7bceaa0",
-      "translation_sha256": "ade5ce4c18c09bd348ee20b2e81848f8b20cabc10689cff79e07ef9b76165736"
     },
     "isa/model/BIssue.md": {
       "source_sha256": "2d7621586196f3ede6b81f50d5e846ebbe548a05bf46738b0ae8c914a4a051c0",
@@ -7750,16 +7706,12 @@
       "translation_sha256": "cea5ee34cddb46cd8ec69b4479c3b20dafb640a6fede4acf1ac31a8502714762"
     },
     "isa/model/pe.md": {
-      "source_sha256": "bac938e4bff3f146c2469a2c9559ec40e77628aa0fa3c5014fa15019d18772c3",
-      "translation_sha256": "0b0f186b5cc5b95d0f67ea3ddcc60ff121c8569566dc936d3ec4157a03f0bf74"
+      "source_sha256": "4907c46f8ca19306812a823fb1f29a81482aa261dc61dfd14c53f9a37b791660",
+      "translation_sha256": "c2dd22b261b1bd890f9576f3df10f794e9d9ea63203d93450dffb196595bd326"
     },
     "isa/model/pe_ibp.md": {
       "source_sha256": "de81c07dc705682cb8a2908345e17aa9571f264e529dc58b61121225aa5331cb",
       "translation_sha256": "53b5a02cd2f5ed3e9688c2241440c11307363ef44ea5c7dc864c7d3e878013ec"
-    },
-    "isa/model/pe_ifu.md": {
-      "source_sha256": "78c052f8779caa6ed5b8ee3add13b296007f4299b39301a6087f9dd505791109",
-      "translation_sha256": "1ea8f291b65fade5a310594706e273aad53026c6ae2aa8b775ec448e03a47d73"
     },
     "isa/model/pe_rob.md": {
       "source_sha256": "557bffd2e87d16c6d3d93d88b8631a9d2983c30119b8ec9005f8a5829828d7be",
@@ -8014,8 +7966,8 @@
       "translation_sha256": "74ad33add7a41ecd43dbce888cb43779ad4da8d3046cbc3c094602b9a99aaf03"
     },
     "pe/ope.md": {
-      "source_sha256": "2b4fdc7fbf15682210dba6427ebaaab9f0d7de19885248cec57385beca7eb6a6",
-      "translation_sha256": "0d786b0a948fdc17496fec673b9222ee8d8eefc8b2a1bd13c374de2bf3d4625b"
+      "source_sha256": "6635dbfe91486081d5403d2679b614a24a73334c02e1182f52c1c935b777ebd2",
+      "translation_sha256": "58f414a7a5ded826915afd2f421bf02304ce4890dbdd2033a9c502402a48813a"
     },
     "performance/regUsageFrequency.md": {
       "source_sha256": "4f1015d93b2f6d0cdbf483b0e3f36e3b0585520133e0d108066c7b20b4d7459a",
@@ -8110,8 +8062,8 @@
       "translation_sha256": "9c64d925cf0ec57f6231e00df392da8879abc611192e72af780457a2befc61d7"
     },
     "releases/v0.59.1.md": {
-      "source_sha256": "f7c1b8700adf16b8ec06164765f33de8efe9b4dc913ea7997ccf18c7c01ef028",
-      "translation_sha256": "a5c057730c8dfef458f6fd8682bb06cbf05c0ac6555f666bbf51d82bb74d6a2e"
+      "source_sha256": "8990064f7765bb8bf809c9b2849570e068577c3c239abb59c252654d53656149",
+      "translation_sha256": "8c1c479dcfa71623efd1710f0b90334627119214b299940a9264de52f363091f"
     },
     "releases/v0.59.2.md": {
       "source_sha256": "42bd884dee98482fcb57fe21327e6348073ae01943b0aa14de342f57ef8ca5e7",

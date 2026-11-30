@@ -13,8 +13,6 @@ The overall pe_iex pipeline is shown in the figure below:
 
 ## PE and EX various modules
 
-* [pe_ifu](./pe_ifu.md)
-
 * [pe_ibp](./pe_ibp.md)
 
 * [pe_rob](./pe_rob.md)

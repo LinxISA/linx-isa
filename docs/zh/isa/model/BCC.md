@@ -11,6 +11,5 @@ IFU 映射规则：
 - Model BFU 内部顺序映射为 B-stage 职责和 provider rank；
 - D1 从 Instruction Buffer 读取四条固定 64-bit 指令。
 
-- [查看 IFU Model 映射](./BIFU.md)
 - [查看 Decode](./BCTRL.md)
 - [查看 BROB](./BROB.md)
