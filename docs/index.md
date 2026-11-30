@@ -38,9 +38,6 @@ The [v0.59.2 specification](releases/v0.59.2.md) publishes per-form obsolescence
 [:fontawesome-solid-diagram-project: **Architecture Framework** — Concepts & Contracts](architecture/README.md) {.quick-link-card}
 : Understand the AVS contracts, workload engine model, rendering kernel authoring, and PTO guarantees.
 
-[:fontawesome-solid-layer-group: **LinxCore RTL** — Hardware Implementation](architecture/linxcore/overview.md) {.quick-link-card}
-: LinxCore microarchitecture, module catalog, pipeline stages, and verification matrix.
-
 [:fontawesome-solid-rocket: **Getting Started** — Bring-up Guide](bringup/GETTING_STARTED.md) {.quick-link-card}
 : Set up your development environment, run the QEMU emulator, and compile your first program.
 

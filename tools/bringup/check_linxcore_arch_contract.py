@@ -26,15 +26,6 @@ CANONICAL_ARCH_DOCS = [
     "rtl/LinxCore/docs/architecture/pipeline-stage-catalog.md",
 ]
 
-PUBLISHED_ARCH_DOCS = [
-    "docs/architecture/linxcore/overview.md",
-    "docs/architecture/linxcore/microarchitecture.md",
-    "docs/architecture/linxcore/interfaces.md",
-    "docs/architecture/linxcore/verification-matrix.md",
-    "docs/architecture/linxcore/module-catalog.md",
-    "docs/architecture/linxcore/pipeline-stage-catalog.md",
-]
-
 MICROARCH_CONTRACT = (
     "rtl/LinxCore/docs/architecture/microarchitecture-contract.json"
 )
@@ -80,64 +71,18 @@ def _load_text(path: Path) -> str:
     return path.read_text(encoding="utf-8", errors="replace")
 
 
-def _render_expected_mirror(rel: str, source_text: str) -> str:
-    name = Path(rel).name
-    lines = source_text.splitlines()
-    header = [
-        "<!-- AUTO-GENERATED FILE. DO NOT EDIT DIRECTLY. -->",
-        f"<!-- Source: rtl/LinxCore/docs/architecture/{name} -->",
-        "",
-    ]
-    if not lines:
-        return "\n".join(header)
-    first = lines[0]
-    rest = lines[1:]
-    note = [
-        first,
-        "",
-        "> This published page mirrors the canonical LinxCore source in",
-        f"> `rtl/LinxCore/docs/architecture/{name}`.",
-        "",
-    ]
-    return "\n".join(header + note + rest) + "\n"
-
-
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description="Validate LinxCore architecture contract docs")
     ap.add_argument("--root", default=".", help="Repository root")
     ap.add_argument("--strict", action="store_true", help="Enable strict content checks")
     ap.add_argument("--require-mkdocs", action="store_true", help="Require mkdocs nav wiring")
-    ap.add_argument(
-        "--write-mirrors",
-        action="store_true",
-        help="Regenerate published architecture mirrors from canonical LinxCore sources",
-    )
     ap.add_argument("--out", default="", help="Optional JSON report output path")
     args = ap.parse_args(argv)
 
     root = Path(args.root).resolve()
     errors: list[str] = []
-    warnings: list[str] = []
-
-    if args.write_mirrors:
-        for canonical_rel, published_rel in zip(CANONICAL_ARCH_DOCS, PUBLISHED_ARCH_DOCS):
-            canonical_path = root / canonical_rel
-            published_path = root / published_rel
-            if not canonical_path.is_file():
-                errors.append(f"missing canonical architecture doc: {canonical_rel}")
-                continue
-            published_path.parent.mkdir(parents=True, exist_ok=True)
-            published_path.write_text(
-                _render_expected_mirror(published_rel, _load_text(canonical_path)),
-                encoding="utf-8",
-            )
-
-    for rel in (
-        REQUIRED_TOPLEVEL_DOCS
-        + CANONICAL_ARCH_DOCS
-        + PUBLISHED_ARCH_DOCS
-        + [MICROARCH_CONTRACT]
-    ):
+    required_docs = REQUIRED_TOPLEVEL_DOCS + CANONICAL_ARCH_DOCS + [MICROARCH_CONTRACT]
+    for rel in required_docs:
         path = root / rel
         if not path.is_file():
             errors.append(f"missing required architecture doc: {rel}")
@@ -147,43 +92,23 @@ def main(argv: list[str]) -> int:
             print(f"error: {err}", file=sys.stderr)
         return 1
 
-    arch_readme = _load_text(root / "docs/architecture/README.md")
-    for rel in PUBLISHED_ARCH_DOCS:
-        if rel not in arch_readme and rel.replace("docs/", "") not in arch_readme:
-            warnings.append(f"architecture README does not mention {rel}")
-    if "rtl/LinxCore/docs/architecture/overview.md" not in arch_readme:
-        warnings.append("architecture README does not mention canonical submodule LinxCore docs")
-
-    for canonical_rel, published_rel in zip(CANONICAL_ARCH_DOCS, PUBLISHED_ARCH_DOCS):
-        canonical_text = _load_text(root / canonical_rel)
-        published_text = _load_text(root / published_rel)
-        expected_text = _render_expected_mirror(published_rel, canonical_text)
-        if published_text != expected_text:
-            errors.append(f"published LinxCore mirror is out of sync: {published_rel}")
-
     if args.require_mkdocs:
-        mkdocs_text = _load_text(root / "mkdocs.yml")
-        required_nav_entries = [
-            "architecture/linxcore/overview.md",
-            "architecture/linxcore/microarchitecture.md",
-            "architecture/linxcore/interfaces.md",
-            "architecture/linxcore/verification-matrix.md",
-            "architecture/linxcore/module-catalog.md",
-            "architecture/linxcore/pipeline-stage-catalog.md",
-        ]
-        for nav_path in required_nav_entries:
-            if nav_path not in mkdocs_text:
-                errors.append(f"mkdocs.yml missing nav entry: {nav_path}")
+        for config in ("mkdocs.yml", "mkdocs.zh.yml"):
+            nav = _load_text(root / config)
+            if "architecture/v0.58-architecture-contract.md" not in nav:
+                errors.append(f"{config} is missing the ISA architecture contract")
+            if "architecture/linxcore/" in nav:
+                errors.append(f"{config} links to retired implementation pages")
 
     if args.strict:
         heading_requirements = {
             "rtl/LinxCore/docs/architecture/overview.md": [
-                "# LinxCore v0.57 Superscalar Bring-up Overview",
+                "# LinxCore v0.58.1 Superscalar Bring-up Overview",
                 "## Scope",
                 "## Normative links",
             ],
             "rtl/LinxCore/docs/architecture/microarchitecture.md": [
-                "# LinxCore v0.57 Microarchitecture Contract",
+                "# LinxCore v0.58.1 Microarchitecture Contract",
                 "## Baseline superscalar contract",
                 "## Pipeline contract (LC-MA-PIPE-001)",
                 "## Hazard and replay contract (LC-MA-HAZ-001)",
@@ -201,7 +126,7 @@ def main(argv: list[str]) -> int:
                 "## Cross-tool synchronization contract (LC-IF-SYNC-001)",
             ],
             "rtl/LinxCore/docs/architecture/verification-matrix.md": [
-                "# LinxCore v0.57 Verification Matrix",
+                "# LinxCore v0.58.1 Verification Matrix",
                 "## G1 contract rows (normative)",
                 "## Gate-to-contract traceability (required PR gates)",
                 "## PR mandatory matrix",
@@ -212,10 +137,6 @@ def main(argv: list[str]) -> int:
             for token in tokens:
                 if token not in text:
                     errors.append(f"{rel} missing required token: {token}")
-
-        current_contract = _load_text(root / "docs/architecture/v0.58-architecture-contract.md")
-        if "docs/architecture/linxcore/" not in current_contract:
-            errors.append("v0.58 architecture contract missing LinxCore implementation cross-link")
 
         matrix_text = _load_text(root / "rtl/LinxCore/docs/architecture/verification-matrix.md")
         for gate_key in REQUIRED_MATRIX_GATE_NAMES:
@@ -254,22 +175,14 @@ def main(argv: list[str]) -> int:
     report = {
         "ok": len(errors) == 0,
         "errors": errors,
-        "warnings": warnings,
-        "checked_docs": (
-            REQUIRED_TOPLEVEL_DOCS
-            + CANONICAL_ARCH_DOCS
-            + PUBLISHED_ARCH_DOCS
-            + [MICROARCH_CONTRACT]
-        ),
+        "warnings": [],
+        "checked_docs": required_docs,
     }
 
     if args.out:
         out_path = (root / args.out).resolve()
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-
-    for warn in warnings:
-        print(f"warn: {warn}", file=sys.stderr)
 
     if errors:
         for err in errors:

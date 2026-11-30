@@ -215,8 +215,13 @@ jobs:
           python3 tools/isa/check_manual_structure.py --site "$RUNNER_TEMP/linxisa-html"
           python3 tools/isa/check_manual_authored.py --site "$RUNNER_TEMP/linxisa-html"
           python3 tools/isa/check_manual_site_quality.py --site "$RUNNER_TEMP/linxisa-html"
-      - name: Build and audit the v0.59.2 instruction reference
+      - name: Build and audit the archived v0.59.2 instruction reference
         run: |
+          # The historical reader validates the original signed tag object.
+          # Materialize that exact fixture only in this runner after withdrawal.
+          if ! git show-ref --verify --quiet refs/tags/v0.59.2; then
+            git fetch --no-tags origin 230c730b73ff4d22441411b52640458428279fd2:refs/tags/v0.59.2
+          fi
           python3 -m unittest discover -s tools/isa -p 'test_check_v0592_html.py'
           python3 tools/isa/gen_html_reference.py --release v0.59.2 --out "$RUNNER_TEMP/linxisa-html-0592"
           python3 tools/isa/check_v0592_html.py --site "$RUNNER_TEMP/linxisa-html-0592"

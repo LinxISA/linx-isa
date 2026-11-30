@@ -15,6 +15,5 @@ For the IFU:
 Downstream decode, rename, issue, BROB/ROB, LSU, execution, and recovery retain
 their documented owners.
 
-- [View IFU model mapping](./BIFU.md)
 - [View Decode](./BCTRL.md)
 - [View BROB](./BROB.md)

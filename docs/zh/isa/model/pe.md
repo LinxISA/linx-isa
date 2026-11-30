@@ -13,8 +13,6 @@ pe_iex整体流水线如下图所示：
 
 ## PE and EX 各个模块
 
-* [pe_ifu](./pe_ifu.md)
-
 * [pe_ibp](./pe_ibp.md)
 
 * [pe_rob](./pe_rob.md)
