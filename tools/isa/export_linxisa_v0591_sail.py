@@ -29,6 +29,14 @@ PROFILE_SOURCE = ROOT / "isa/v0.59/sail"
 ENTRY = "model/linxisa_v0591.sail"
 MANIFEST = "linxisa-v0591-sail-package.json"
 
+DIRECTED_TESTS = (
+    "v0591_candidate_dispatch_tests.sail",
+    "v0591_hard_break_tests.sail",
+    "v0591_target_snapshot_tests.sail",
+    "v0591_fence_effect_tests.sail",
+    "v0591_dimension_tests.sail",
+)
+
 # Only model components actually included by the 0.59.1 entry belong in its package.
 SHARED_FILES = (
     "toolchain.json",
@@ -56,7 +64,7 @@ def package_sources() -> dict[str, Path]:
         "README.md",
     ):
         sources[name] = PROFILE_SOURCE / name
-    for name in ("v0591_candidate_dispatch_tests.sail", "v0591_hard_break_tests.sail"):
+    for name in DIRECTED_TESTS:
         sources["tests/" + name] = PROFILE_SOURCE / name
     return sources
 
@@ -86,6 +94,7 @@ def run_generator(output: Path) -> None:
             str(ROOT / "tools/isa/gen_sail_decode.py"),
             "--spec",
             str(SPEC),
+            "--track-scalar-body",
             "--execute",
             str(output / "model/execute/execute.sail"),
             "--out",
@@ -112,6 +121,17 @@ def export(output: Path) -> dict:
         target = output / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
+    # The shared candidate dispatcher predates R1 header/body tracking. Bind
+    # authorized scoped scalar attempts to the same phase change as raw scalars.
+    dispatch = output / "model/execute/v0591_candidate_dispatch.sail"
+    shared = dispatch.read_text(encoding="utf-8")
+    prepare = "        let result = prepare_scoped_scalar("
+    if shared.count(prepare) != 1:
+        raise ValueError("R1 scoped scalar preparation entry changed")
+    dispatch.write_text(
+        shared.replace(prepare, "        if applicable then v0591_enter_scalar_body() else ();\n" + prepare),
+        encoding="utf-8",
+    )
     run_generator(output)
     decoder = output / "model/decode/decode.sail"
     decoder.write_text(

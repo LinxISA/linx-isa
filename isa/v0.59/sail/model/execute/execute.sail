@@ -972,17 +972,35 @@ function exec_c_setc_ne(SrcL : bits(5), SrcR : bits(5)) -> unit = {
   set_commit_argument(bool_to_u64(a != b))
 }
 
-function exec_setc_tgt(SrcL : bits(5), SrcRType : bits(2)) -> unit = {
-  // Select a register-based next-target for RET/IND-class transitions.
-  // Only the register identity matters; SrcRType is ignored.
-  let _ = SrcRType;
-  set_commit_target_reg(SrcL)
+// The released Reg5 queue bank is supplied by the platform for one context.
+val scoped_queues_bound : (int, int, int) -> bool
+val scoped_source_available : bits(5) -> bool
+val read_scoped_reg5 : bits(5) -> bits(64)
+
+function commit_target_source_ready(src : bits(5)) -> bool = {
+  if unsigned(src) < 24 then true
+  else match msgb_platform_instruction_context() {
+    Some(ctx) => scoped_queues_bound(ctx.core, ctx.pe, ctx.key.invocation) &
+                 scoped_source_available(src),
+    None() => false
+  }
 }
 
-function exec_c_setc_tgt(SrcL : bits(5)) -> unit = {
-  set_commit_target_reg(SrcL)
+function execute_commit_target(src : bits(5), compressed : bool) -> unit = {
+  let applicable = barg_valid &
+    ((barg_block_type_cur == 0b0000) | (barg_block_type_cur == 0b0010));
+  if not_bool(applicable) | (compressed & barg_compressed_target_set) then
+    trap_bundle_control(tpc)
+  else if not_bool(commit_target_source_ready(src)) then
+    trap_illegal_inst(tpc)
+  else {
+    set_commit_target_snapshot(read_scoped_reg5(src), compressed);
+    tpc = tpc + (if compressed then 2 else 4)
+  }
 }
 
+function exec_setc_tgt(SrcL : bits(5)) -> unit = { execute_commit_target(SrcL, false) }
+function exec_c_setc_tgt(SrcL : bits(5)) -> unit = { execute_commit_target(SrcL, true) }
 
 // -----------------------------------------------------------------------------
 // BRU: control-transfer (vec-engine scalar lane; updates TPC)
@@ -2623,13 +2641,26 @@ function exec_assert(SrcL : bits(5)) -> unit = {
 
 
 function exec_fence_i() -> unit = {
-  // Instruction cache fence; architecturally no-op in staged Sail.
-  ()
+  if not_bool(barg_valid) | barg_block_type_cur != 0b0001 then trap_bundle_control(tpc)
+  else {
+    excl_clear();
+    instruction_cache_epoch = instruction_cache_epoch + 1;
+    tpc = tpc + 4
+  }
 }
 
-function exec_fence_d() -> unit = {
-  // Data cache fence; architecturally no-op in staged Sail.
-  ()
+function exec_fence_d(PRED_IMM : bits(4), SUCC_IMM : bits(4)) -> unit = {
+  if not_bool(barg_valid) | barg_block_type_cur != 0b0001 then trap_bundle_control(tpc)
+  else {
+    excl_clear();
+    last_fence_predecessor = PRED_IMM;
+    last_fence_successor = SUCC_IMM;
+    data_fence_events = data_fence_events + 1;
+    if (PRED_IMM[3] | SUCC_IMM[3]) == 0b1 then
+      instruction_cache_epoch = instruction_cache_epoch + 1
+    else ();
+    tpc = tpc + 4
+  }
 }
 
 // -----------------------------------------------------------------------------
@@ -2974,8 +3005,21 @@ function exec_bstart_transition() -> bool = {
   // - Records block type/xfer kind/next target for commit.
   //
   // Decoder provides block metadata and target.
-  let tgt = decoded_block_target_pc();
-  if not_bool(is_block_start_marker(tgt)) then {
+  let source_pc = tpc;
+  let xfer = decoded_block_xfer_kind();
+  let reads_retiring_bpcn =
+    (xfer == block_xfer_ind()) | (xfer == block_xfer_icall());
+  let retiring_bpcn_available = barg_valid &
+    ((barg_block_type_cur == 0b0000) | (barg_block_type_cur == 0b0010));
+  let tgt = if reads_retiring_bpcn then barg_bpc_tgt
+    else decoded_block_target_pc();
+  if reads_retiring_bpcn & not_bool(retiring_bpcn_available) then {
+    trap_bundle_control(source_pc);
+    false
+  } else if reads_retiring_bpcn & tgt[0] == 0b1 then {
+    trap_instruction_pc(tgt);
+    false
+  } else if not_bool(is_block_start_marker(tgt)) then {
     // EC_CFI_KIND=1 (CFI_BAD_TARGET)
     trap_block_cfi(0x1, read_pc_or_tpc());
     false
@@ -2985,13 +3029,17 @@ function exec_bstart_transition() -> bool = {
     false
   } else {
     block_commit_boundary();
-    barg_reset_at_block_start();
-    // Reset descriptor-seen state for the new block header.
-    bdesc_reset();
-    barg_set_block_type(decoded_block_type());
-    barg_set_xfer_kind(decoded_block_xfer_kind());
-    barg_set_next_pc_target(tgt);
-    true
+    // A failed prior-block commit preserves its BARG and rejects this BSTART.
+    if barg_valid | tpc != source_pc then false
+    else {
+      barg_reset_at_block_start();
+      // Reset descriptor-seen state for the new block header.
+      bdesc_reset();
+      barg_set_block_type(decoded_block_type());
+      barg_set_xfer_kind(xfer);
+      barg_set_next_pc_target(tgt);
+      true
+    }
   }
 }
 
@@ -3079,22 +3127,12 @@ function exec_fused_bstart_call(uimm5 : bits(5), embedded_setret_bytes : bits(64
   // The exact aggregate form is one atomic CALL transition composed from a
   // block-start target and an embedded C.SETRET.  The fields are independent:
   // simm12/simm25 selects decoded_block_target_pc(), while uimm5 selects ra.
-  let tgt = decoded_block_target_pc();
-  if not_bool(is_block_start_marker(tgt)) then {
-    trap_block_cfi(0x1, read_pc_or_tpc())
-  } else if tile_effect_pending & not_bool(tile_effect_finalize()) then {
-    ()
-  } else {
-    let return_base = read_pc_or_tpc() + embedded_setret_bytes;
-    let return_off = sail_shiftleft(sail_zero_extend(uimm5, 64), 1);
-    block_commit_boundary();
-    barg_reset_at_block_start();
-    bdesc_reset();
-    barg_set_block_type(decoded_block_type());
+  let return_base = tpc + embedded_setret_bytes;
+  let return_off = sail_shiftleft(sail_zero_extend(uimm5, 64), 1);
+  if exec_bstart_transition() then {
     barg_set_xfer_kind(block_xfer_call());
-    barg_set_next_pc_target(tgt);
     write_regdst(0b01010, return_base + return_off)
-  }
+  } else ()
 }
 
 function exec_bstart_call(uimm5 : bits(5)) -> unit = {
@@ -3102,25 +3140,27 @@ function exec_bstart_call(uimm5 : bits(5)) -> unit = {
 }
 
 function exec_bstart_icall(uimm5 : bits(5)) -> unit = {
-  let source_pc = read_pc_or_tpc();
+  let source_pc = tpc;
   let target = barg_bpc_tgt;
   let retiring_type_legal =
     (barg_block_type_cur == 0b0000) | (barg_block_type_cur == 0b0010);
   if not_bool(barg_valid & retiring_type_legal) then {
-    trap_blockfmt(0x00, 0x02, source_pc)
+    trap_bundle_control(source_pc)
   } else if target[0] == 0b1 then {
-    trap_block_cfi(0x1, source_pc)
+    trap_instruction_pc(target)
   } else if tile_effect_pending & not_bool(tile_effect_finalize()) then {
     ()
   } else {
     let return_off = sail_shiftleft(sail_zero_extend(uimm5, 64), 1);
     block_commit_boundary();
-    barg_reset_at_block_start();
-    bdesc_reset();
-    barg_set_block_type(0b0000);
-    barg_set_xfer_kind(block_xfer_icall());
-    barg_set_next_pc_target(target);
-    write_regdst(0b01010, source_pc + 2 + return_off)
+    if not_bool(barg_valid) & tpc == source_pc then {
+      barg_reset_at_block_start();
+      bdesc_reset();
+      barg_set_block_type(0b0000);
+      barg_set_xfer_kind(block_xfer_icall());
+      barg_set_next_pc_target(target);
+      write_regdst(0b01010, source_pc + 2 + return_off)
+    } else ()
   }
 }
 
@@ -3159,20 +3199,27 @@ function exec_l_bstop() -> unit = { exec_bstop() }
 // validation (E_BLOCK(EC_BLOCKFMT)). Full descriptor field semantics (tile
 // binding, sizes, LB0..LB2 writes, etc.) are brought up incrementally.
 
-function exec_b_dim() -> unit = {
-  // Staged semantics: mark presence and update LB0..LB2 using decoder-provided decoded value.
+function write_bundle_dimension(instruction_bytes : int) -> unit = {
   let idx = decoded_bdim_index();
-  let v = decoded_bdim_value();
-  match idx {
-    0b00 => ssr_lb0 = v,
-    0b01 => ssr_lb1 = v,
-    0b10 => ssr_lb2 = v,
-    _ => ()
-  };
-  bdesc_mark_dim()
+  let bit_mask : bits(3) = sail_shiftleft(0b001, unsigned(idx));
+  if idx == 0b11 then trap_illegal_inst(tpc)
+  else if not_bool(barg_valid) | bdesc_body_active | ((bdesc_dim_written & bit_mask) != 0b000)
+  then trap_bundle_control(tpc)
+  else {
+    let raw = decoded_bdim_value();
+    let value : bits(64) = sail_zero_extend(raw[15..0], 64);
+    match idx {
+      0b00 => ssr_lb0 = value,
+      0b01 => ssr_lb1 = value,
+      _ => ssr_lb2 = value
+    };
+    bdesc_dim_written = bdesc_dim_written | bit_mask;
+    tpc = tpc + instruction_bytes
+  }
 }
-function exec_c_b_dim() -> unit = { exec_b_dim() }
-function exec_c_b_dimi() -> unit = { exec_b_dim() }
+
+function exec_b_dim() -> unit = { write_bundle_dimension(4) }
+function exec_c_b_dimi() -> unit = { write_bundle_dimension(2) }
 function exec_b_ios(SharedTileID : bits(6), SizeCode : bits(4), PEMode : bits(3)) -> unit = {
   // Role is consumed by the surrounding BSTART schema. The architectural
   // index is absolute (S0..S63). PEMode expands to the fixed four-PE mask;

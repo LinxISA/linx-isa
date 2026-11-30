@@ -8,4 +8,5 @@ reading operands or producing instruction effects.
 
 Run `python3 tools/isa/check_v0591_candidate_dispatch_sail.py` from the
 repository root with Sail 0.20.2 on PATH. The check builds the C backend and
-executes the scoped dispatch and reserved-encoding tests.
+executes the scoped dispatch, reserved-encoding, SETC.TGT snapshot, scalar
+fence and block-dimension tests against the exported decoder.

@@ -836,6 +836,8 @@ def branch_body(inst: dict, exec_params: dict[str, list[str]]) -> list[str]:
             )
         lines.append(f"let {var_name} : bits({field_width}) = {expr_by_name[expr_name]};")
 
+    if inst.get("enters_scalar_body"):
+        lines.append("v0591_enter_scalar_body();")
     lines.extend(prelude_lines(inst, raw_field_meta, width))
 
     exec_name = EXEC_ALIASES.get(norm_exec_name(inst["mnemonic"]), norm_exec_name(inst["mnemonic"]))
@@ -1097,10 +1099,17 @@ def render(
     exec_text: str,
     spec_path: str,
     retired_metadata: dict[str, Any] | None = None,
+    *,
+    track_scalar_body: bool = False,
 ) -> str:
     exec_params = execute_signatures(exec_text)
     by_width: dict[int, list[dict]] = defaultdict(list)
+    scalar_ids = set()
+    if track_scalar_body:
+        scalar_ids = {row["form_id"] for row in spec["state"]["pto_scalar_forms"]["forms"]}
     for inst in spec["instructions"]:
+        if inst.get("pto_source_form_id") in scalar_ids:
+            inst = {**inst, "enters_scalar_body": True}
         by_width[inst["length_bits"]].append(inst)
 
     lines = [
@@ -1169,6 +1178,8 @@ def main() -> int:
     ap.add_argument("--execute", default="isa/sail/model/execute/execute.sail")
     ap.add_argument("--out", default="isa/sail/model/decode/decode.sail")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--track-scalar-body", action="store_true",
+                    help="Emit the R1 body-entry hook for locked PTO scalar forms")
     args = ap.parse_args()
 
     spec_path = Path(args.spec).resolve()
@@ -1181,7 +1192,8 @@ def main() -> int:
         provenance = spec_path.relative_to(repo_root).as_posix()
     except ValueError:
         provenance = spec_path.as_posix()
-    rendered = render(spec, execute_text, provenance, retired_metadata)
+    rendered = render(spec, execute_text, provenance, retired_metadata,
+                      track_scalar_body=args.track_scalar_body)
     out_path = Path(args.out)
     if args.check:
         current = out_path.read_text() if out_path.exists() else ""
