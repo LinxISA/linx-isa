@@ -134,18 +134,10 @@ function read_pc_or_tpc() -> bits(64) = {
 
 // Block-control predicate / commit-argument (BARG.CARG).
 register barg_carg : bits(64) = 0x0000_0000_0000_0000
-register barg_tgt_reg_valid : bool = false
-register barg_tgt_reg : bits(5) = 0b00000
+register barg_compressed_target_set : bool = false
 
 function set_commit_argument(v : bits(64)) -> unit = {
   barg_carg = v
-}
-
-// Block next-target selector (BARG.TGT).
-// SETC.TGT / C.SETC.TGT select the register-based target for RET/IND/ICALL-class transitions.
-function set_commit_target_reg(r : bits(5)) -> unit = {
-  barg_tgt_reg_valid = true;
-  barg_tgt_reg = r
 }
 
 function read_commit_argument() -> bits(64) = {
@@ -579,6 +571,11 @@ function trap_data_page_fault(fault_va : bits(64)) -> unit = {
   raise_trap(trapnum_data_page_fault(), sail_zeros(24), fault_va, 0b0)
 }
 
+function trap_instruction_pc(target : bits(64)) -> unit = {
+  // PTO Fault_InstructionPC: trap number 32, zero cause, invalid target.
+  raise_trap(sail_zeros(6) + 32, sail_zeros(24), target, 0b0)
+}
+
 function trap_illegal_ssr() -> unit = {
   trap_illegal_inst(read_pc_or_tpc())
 }
@@ -764,6 +761,10 @@ function cstate_set_frm(rm : bits(3)) -> unit = {
 
 function trapnum_block_trap() -> bits(6) = { (sail_zeros(6) + 5) }
 
+function trap_bundle_control(address : bits(64)) -> unit = {
+  raise_trap(trapnum_block_trap(), sail_zeros(24), address, 0b0)
+}
+
 function e_block_cause(ec : bits(8), detail : bits(8)) -> bits(24) = {
   // Zero-extend into the 24-bit TRAPNO.CAUSE field.
   let c16 : bits(16) = ec @ detail;
@@ -825,8 +826,7 @@ function barg_reset_at_block_start() -> unit = {
   barg_bpc_cur = read_pc_or_tpc();
   barg_bpc_tgt = 0x0000_0000_0000_0000;
   barg_carg = 0x0000_0000_0000_0000;
-  barg_tgt_reg_valid = false;
-  barg_tgt_reg = 0b00000
+  barg_compressed_target_set = false
 }
 
 function barg_set_block_type(bt : block_type) -> unit = {
@@ -841,9 +841,15 @@ function barg_set_next_pc_target(tgt : bits(64)) -> unit = {
   barg_bpc_tgt = tgt
 }
 
+// Block next-target snapshot (BARG.BPCN). SETC.TGT reads its source when the
+// instruction executes. A later source-register update cannot change the
+// pending target selected at the block boundary.
+function set_commit_target_snapshot(value : bits(64), compressed : bool) -> unit = {
+  barg_bpc_tgt = value;
+  if compressed then barg_compressed_target_set = true else ()
+}
+
 function set_commit_target_value(tgt : bits(64)) -> unit = {
-  barg_tgt_reg_valid = false;
-  barg_tgt_reg = 0b00000;
   barg_bpc_tgt = tgt;
   barg_xfer_kind_cur = block_xfer_direct()
 }
@@ -851,7 +857,7 @@ function set_commit_target_value(tgt : bits(64)) -> unit = {
 function block_commit_boundary() -> unit = {
   if barg_valid then {
     var take_target : bool = false;
-    var target_pc : bits(64) = barg_bpc_tgt;
+    let target_pc : bits(64) = barg_bpc_tgt;
 
     if barg_xfer_kind_cur == block_xfer_direct() then {
       take_target = true
@@ -860,22 +866,23 @@ function block_commit_boundary() -> unit = {
     } else if barg_xfer_kind_cur == block_xfer_cond() then {
       take_target = barg_carg != 0x0000_0000_0000_0000
     } else if (barg_xfer_kind_cur == block_xfer_ind()) | (barg_xfer_kind_cur == block_xfer_icall()) | (barg_xfer_kind_cur == block_xfer_ret()) then {
-      if barg_tgt_reg_valid then {
-        take_target = true;
-        target_pc = read_reg5(barg_tgt_reg)
-      } else ()
+      take_target = true
     } else ();
 
-    barg_last_committed_bpc = barg_bpc_cur;
-    barg_last_committed_target = if take_target then target_pc else barg_bpc_cur;
-    barg_commit_seqno = barg_commit_seqno + 0x0000_0000_0000_0001;
+    if take_target & (target_pc[0] == 0b1) then
+      trap_instruction_pc(target_pc)
+    else {
+      barg_last_committed_bpc = barg_bpc_cur;
+      barg_last_committed_target = if take_target then target_pc else barg_bpc_cur;
+      barg_commit_seqno = barg_commit_seqno + 0x0000_0000_0000_0001;
 
-    if take_target then {
-      pc = target_pc;
-      tpc = target_pc
-    } else ();
+      if take_target then {
+        pc = target_pc;
+        tpc = target_pc
+      } else ();
 
-    barg_valid = false
+      barg_valid = false
+    }
   } else ()
 }
 
@@ -1135,7 +1142,12 @@ function template_integrity_assert_fail(reason : bits(8)) -> unit = {
 // MissingDetail (TRAPARG0[15:8]):
 //   0x00 missing, 0x01 invalid/out-of-range, 0x02 illegal combination
 
-register bdesc_seen_dim : bool = false
+register bdesc_dim_written : bits(3) = 0b000
+register bdesc_body_active : bool = false
+
+function v0591_enter_scalar_body() -> unit = {
+  if barg_valid then bdesc_body_active = true else ()
+}
 register bdesc_seen_datr : bool = false
 register bdesc_seen_ior : bool = false
 register bdesc_seen_iot : bool = false
@@ -1193,7 +1205,8 @@ function bdesc_reset() -> unit = {
   ssr_lb0 = 0x0000_0000_0000_0001;
   ssr_lb1 = 0x0000_0000_0000_0001;
   ssr_lb2 = 0x0000_0000_0000_0001;
-  bdesc_seen_dim = false;
+  bdesc_dim_written = 0b000;
+  bdesc_body_active = false;
   bdesc_seen_datr = false;
   bdesc_seen_ior = false;
   bdesc_seen_iot = false;
@@ -1216,7 +1229,6 @@ function bdesc_reset() -> unit = {
   tile_effect_reset_descriptors()
 }
 
-function bdesc_mark_dim() -> unit = { bdesc_seen_dim = true }
 function bdesc_mark_datr() -> unit = { bdesc_seen_datr = true }
 function bdesc_mark_ior() -> unit = { bdesc_seen_ior = true }
 function bdesc_mark_iot() -> unit = { bdesc_seen_iot = true }
@@ -1320,6 +1332,12 @@ function trap_sw_breakpoint(traparg0 : bits(64)) -> unit = {
 
 register excl_valid : bool = false
 register excl_line  : bits(64) = 0x0000_0000_0000_0000
+
+// Observable reference-model effects of scalar fences (one event per data fence).
+register last_fence_predecessor : bits(4) = 0x0
+register last_fence_successor : bits(4) = 0x0
+register data_fence_events : int = 0
+register instruction_cache_epoch : int = 0
 
 function excl_line_addr(ea : bits(64)) -> bits(64) = {
   ea & 0xFFFF_FFFF_FFFF_FFC0

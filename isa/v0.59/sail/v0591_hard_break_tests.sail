@@ -30,7 +30,7 @@ function assert_v0591_hard_break_state() -> unit = {
   assert(barg_bpc_cur == 0x5555_5555_5555_5555);
   assert(not_bool(barg_valid));
   assert(not_bool(tile_effect_pending));
-  assert(not_bool(bdesc_seen_dim));
+  assert(bdesc_dim_written == 0b000);
   assert(not_bool(bdesc_seen_datr));
   assert(not_bool(bdesc_seen_ior))
 }

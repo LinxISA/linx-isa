@@ -12,9 +12,9 @@
   },
   "decoder": {
     "generator_path": "tools/isa/gen_sail_decode.py",
-    "generator_sha256": "65ebeff252093a9a3a205e3a2de3b7f57ab4b06107eb6929cbceb8474afe056e",
+    "generator_sha256": "3c3c8cc0c8d8face76956190e277ad5675e3d2cab0ffeb164cde66f47bef55c6",
     "package_path": "model/decode/decode.sail",
-    "sha256": "9ae686ad4750cf3f995cf9434a423a2fa394f0a99b6432adec3ddd4f880ff7d4"
+    "sha256": "34612cf76372b2f74f769639aed35a594c3c86e9da574eac0c42050f31d1a7b4"
   },
   "forms": {
     "dma_free_l_32_5af48f644596": {
@@ -29,8 +29,8 @@
         "excerpt": "  if decode_execute32_opcode_0b0001011_funct3_0b111_match_0(inst) then {\n    // DMA.FREE.L | dma.free.l [SrcL] | unsupported executable subset\n    trap_illegal_inst(read_pc_or_tpc())\n  }\n",
         "excerpt_sha256": "2748ca059b41998b523017ad9183f35e4d0188311ed55c558505bd53ca662462",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 2186,
-        "line_start": 2183,
+        "line_end": 2281,
+        "line_start": 2278,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "traps-in-sail-executable-subset",
@@ -75,8 +75,8 @@
         "excerpt": "  else if decode_execute32_opcode_0b0001011_funct3_0b111_match_1(inst) then {\n    // DMA.FREE.S | dma.free.s [SrcL] | unsupported executable subset\n    trap_illegal_inst(read_pc_or_tpc())\n  }\n",
         "excerpt_sha256": "26d75c3233ce60fd5dcc4d972729f54e298ccb8451e29bdfa3d8ff0df083e1aa",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 2190,
-        "line_start": 2187,
+        "line_end": 2285,
+        "line_start": 2282,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "traps-in-sail-executable-subset",
@@ -121,8 +121,8 @@
         "excerpt": "  else if decode_execute48_match_78(inst) then {\n    // HL.BSTART CALL | HL.BSTART.CALL <br_label>, <rt_label>, ->ra | {'file': 'opcodes/lx_hl48.opc', 'line': 12}\n    let simm25 : bits(25) = inst[31..7];\n    let uimm5 : bits(5) = inst[42..38];\n    decoded_block_target_pc_shadow = decode_block_target25(simm25);\n    decoded_block_type_shadow = 0b0000;\n    decoded_block_xfer_kind_shadow = block_xfer_call();\n    decoded_block_contract_kind_shadow = 0b0000;\n    exec_hl_bstart_call(uimm5)\n  }\n",
         "excerpt_sha256": "acb83e44e3dec17eaf1d8707e6170d47a7780ad28fe50144789cfc8ce37f67fb",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 7890,
-        "line_start": 7881,
+        "line_end": 8240,
+        "line_start": 8231,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -181,8 +181,8 @@
         "excerpt": "  else if decode_execute48_match_67(inst) then {\n    // HL.BSTART.FP | HL.BSTART.FP FALL<, fixup_label> | {'file': 'opcodes/lx_hl48.opc', 'line': 14}\n    let simm : bits(30) = inst[15..4] @ inst[47..31] @ 0b0;\n    decoded_block_target_pc_shadow = decode_block_target30(simm);\n    decoded_block_type_shadow = 0b0010;\n    decoded_block_xfer_kind_shadow = block_xfer_fall();\n    decoded_block_contract_kind_shadow = 0b0000;\n    exec_hl_bstart_fp()\n  }\n",
         "excerpt_sha256": "04ffab36973c0e5fca9e8e454c1f6e8e754e25994f1be4ed7c955bbdee70c6e7",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 7796,
-        "line_start": 7788,
+        "line_end": 8144,
+        "line_start": 8136,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -239,8 +239,8 @@
         "excerpt": "  else if decode_execute48_match_68(inst) then {\n    // HL.BSTART.FP | HL.BSTART.FP CALL, <label> | {'file': 'opcodes/lx_hl48.opc', 'line': 15}\n    let simm : bits(30) = inst[15..4] @ inst[47..31] @ 0b0;\n    decoded_block_target_pc_shadow = decode_block_target30(simm);\n    decoded_block_type_shadow = 0b0010;\n    decoded_block_xfer_kind_shadow = block_xfer_call();\n    decoded_block_contract_kind_shadow = 0b0000;\n    exec_hl_bstart_fp()\n  }\n",
         "excerpt_sha256": "6ed2b3548b3a9f64152dfa0ba33e5e6cb4b4d9341154ebb75c0aba2510a0d673",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 7805,
-        "line_start": 7797,
+        "line_end": 8153,
+        "line_start": 8145,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -297,8 +297,8 @@
         "excerpt": "  else if decode_execute48_match_69(inst) then {\n    // HL.BSTART.FP | HL.BSTART.FP DIRECT, <label> | {'file': 'opcodes/lx_hl48.opc', 'line': 16}\n    let simm : bits(30) = inst[15..4] @ inst[47..31] @ 0b0;\n    decoded_block_target_pc_shadow = decode_block_target30(simm);\n    decoded_block_type_shadow = 0b0010;\n    decoded_block_xfer_kind_shadow = block_xfer_direct();\n    decoded_block_contract_kind_shadow = 0b0000;\n    exec_hl_bstart_fp()\n  }\n",
         "excerpt_sha256": "b85bf361c6885b8d8024377d1205eae5c347e8bc3f23f93028ed9005f5ed4f42",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 7814,
-        "line_start": 7806,
+        "line_end": 8162,
+        "line_start": 8154,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -355,8 +355,8 @@
         "excerpt": "  else if decode_execute48_match_70(inst) then {\n    // HL.BSTART.FP | HL.BSTART.FP COND, <label> | {'file': 'opcodes/lx_hl48.opc', 'line': 13}\n    let simm : bits(30) = inst[15..4] @ inst[47..31] @ 0b0;\n    decoded_block_target_pc_shadow = decode_block_target30(simm);\n    decoded_block_type_shadow = 0b0010;\n    decoded_block_xfer_kind_shadow = block_xfer_cond();\n    decoded_block_contract_kind_shadow = 0b0000;\n    exec_hl_bstart_fp()\n  }\n",
         "excerpt_sha256": "ca33777071775246645166e9025cd486cf6b5ad82ad4088cdfdad390ff808879",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 7823,
-        "line_start": 7815,
+        "line_end": 8171,
+        "line_start": 8163,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -413,8 +413,8 @@
         "excerpt": "  else if decode_execute48_match_71(inst) then {\n    // HL.BSTART.STD | HL.BSTART.STD FALL<, fixup_label> | {'file': 'opcodes/lx_hl48.opc', 'line': 18}\n    let simm : bits(30) = inst[15..4] @ inst[47..31] @ 0b0;\n    decoded_block_target_pc_shadow = decode_block_target30(simm);\n    decoded_block_type_shadow = 0b0000;\n    decoded_block_xfer_kind_shadow = block_xfer_fall();\n    decoded_block_contract_kind_shadow = 0b0000;\n    exec_hl_bstart_std()\n  }\n",
         "excerpt_sha256": "1a9e03b759f27d05af19c44f30db03a9ea49cce9b1bb3a8461128dfbfef3215a",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 7832,
-        "line_start": 7824,
+        "line_end": 8180,
+        "line_start": 8172,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -471,8 +471,8 @@
         "excerpt": "  else if decode_execute48_match_72(inst) then {\n    // HL.BSTART.STD | HL.BSTART.STD COND, <label> | {'file': 'opcodes/lx_hl48.opc', 'line': 19}\n    let simm : bits(30) = inst[15..4] @ inst[47..31] @ 0b0;\n    decoded_block_target_pc_shadow = decode_block_target30(simm);\n    decoded_block_type_shadow = 0b0000;\n    decoded_block_xfer_kind_shadow = block_xfer_cond();\n    decoded_block_contract_kind_shadow = 0b0000;\n    exec_hl_bstart_std()\n  }\n",
         "excerpt_sha256": "cb346130e2cf1d6ca2a964e6a2068fa8e4bebcb610adeb48c83c01d858048f60",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 7841,
-        "line_start": 7833,
+        "line_end": 8189,
+        "line_start": 8181,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -529,8 +529,8 @@
         "excerpt": "  else if decode_execute48_match_73(inst) then {\n    // HL.BSTART.STD | HL.BSTART.STD CALL, <label> | {'file': 'opcodes/lx_hl48.opc', 'line': 17}\n    let simm : bits(30) = inst[15..4] @ inst[47..31] @ 0b0;\n    decoded_block_target_pc_shadow = decode_block_target30(simm);\n    decoded_block_type_shadow = 0b0000;\n    decoded_block_xfer_kind_shadow = block_xfer_call();\n    decoded_block_contract_kind_shadow = 0b0000;\n    exec_hl_bstart_std()\n  }\n",
         "excerpt_sha256": "12a63abcacabd06599b9997f344545313a859259c8960b928562f6736cbe4462",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 7850,
-        "line_start": 7842,
+        "line_end": 8198,
+        "line_start": 8190,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -587,8 +587,8 @@
         "excerpt": "  else if decode_execute48_match_74(inst) then {\n    // HL.BSTART.STD | HL.BSTART.STD DIRECT, <label> | {'file': 'opcodes/lx_hl48.opc', 'line': 20}\n    let simm : bits(30) = inst[15..4] @ inst[47..31] @ 0b0;\n    decoded_block_target_pc_shadow = decode_block_target30(simm);\n    decoded_block_type_shadow = 0b0000;\n    decoded_block_xfer_kind_shadow = block_xfer_direct();\n    decoded_block_contract_kind_shadow = 0b0000;\n    exec_hl_bstart_std()\n  }\n",
         "excerpt_sha256": "00d9a684dede4e1ce8cca942c1f4f219f36f82b20df76c5072280fb02cfa4943",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 7859,
-        "line_start": 7851,
+        "line_end": 8207,
+        "line_start": 8199,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -645,8 +645,8 @@
         "excerpt": "  else if decode_execute48_match_75(inst) then {\n    // HL.BSTART.SYS | HL.BSTART.SYS FALL<, fixup_label> | {'file': 'opcodes/lx_hl48.opc', 'line': 21}\n    let simm : bits(30) = inst[15..4] @ inst[47..31] @ 0b0;\n    decoded_block_target_pc_shadow = decode_block_target30(simm);\n    decoded_block_type_shadow = 0b0001;\n    decoded_block_xfer_kind_shadow = block_xfer_fall();\n    decoded_block_contract_kind_shadow = 0b0000;\n    exec_hl_bstart_sys()\n  }\n",
         "excerpt_sha256": "4b63be4dbaccee14652670259e43faff5c1a8e9b1ffe631384b60ae225b15b7c",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 7868,
-        "line_start": 7860,
+        "line_end": 8216,
+        "line_start": 8208,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -703,8 +703,8 @@
         "excerpt": "      else if decode_execute64_match_706(inst) then {\n        // L.BSTART.FP | L.BSTART.FP DIRECT, <label> | {'file': 'opcodes/lx_64_prefix.opc', 'line': 198}\n        let simm : bits(42) = part1[31..15] @ part0[31..7];\n        decoded_block_target_pc_shadow = decode_block_target42(simm);\n        decoded_block_type_shadow = 0b0010;\n        decoded_block_xfer_kind_shadow = block_xfer_direct();\n        decoded_block_contract_kind_shadow = 0b0000;\n        exec_bstart_fp()\n      }\n",
         "excerpt_sha256": "0956f85be10f5a0420ff36e3a2764d52782519dbc9d0ad8d7ff263427659cfdf",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 15916,
-        "line_start": 15908,
+        "line_end": 16387,
+        "line_start": 16379,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -776,8 +776,8 @@
         "excerpt": "      else if decode_execute64_match_707(inst) then {\n        // L.BSTART.FP | L.BSTART.FP FALL<, fixup_label> | {'file': 'opcodes/lx_64_prefix.opc', 'line': 200}\n        let simm : bits(42) = part1[31..15] @ part0[31..7];\n        decoded_block_target_pc_shadow = decode_block_target42(simm);\n        decoded_block_type_shadow = 0b0010;\n        decoded_block_xfer_kind_shadow = block_xfer_fall();\n        decoded_block_contract_kind_shadow = 0b0000;\n        exec_bstart_fp()\n      }\n",
         "excerpt_sha256": "5190402434b6eeef84b4d52ff024706b0db0e55c640c9f701aa55db122aa6265",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 15925,
-        "line_start": 15917,
+        "line_end": 16396,
+        "line_start": 16388,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -849,8 +849,8 @@
         "excerpt": "      else if decode_execute64_match_708(inst) then {\n        // L.BSTART.FP | L.BSTART.FP CALL, <label> | {'file': 'opcodes/lx_64_prefix.opc', 'line': 199}\n        let simm : bits(42) = part1[31..15] @ part0[31..7];\n        decoded_block_target_pc_shadow = decode_block_target42(simm);\n        decoded_block_type_shadow = 0b0010;\n        decoded_block_xfer_kind_shadow = block_xfer_call();\n        decoded_block_contract_kind_shadow = 0b0000;\n        exec_bstart_fp()\n      }\n",
         "excerpt_sha256": "679c3fb66b91ac484b668fe99e3607ff3779f26a16a75989b93138dd93c72216",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 15934,
-        "line_start": 15926,
+        "line_end": 16405,
+        "line_start": 16397,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -922,8 +922,8 @@
         "excerpt": "      else if decode_execute64_match_709(inst) then {\n        // L.BSTART.FP | L.BSTART.FP COND, <label> | {'file': 'opcodes/lx_64_prefix.opc', 'line': 197}\n        let simm : bits(42) = part1[31..15] @ part0[31..7];\n        decoded_block_target_pc_shadow = decode_block_target42(simm);\n        decoded_block_type_shadow = 0b0010;\n        decoded_block_xfer_kind_shadow = block_xfer_cond();\n        decoded_block_contract_kind_shadow = 0b0000;\n        exec_bstart_fp()\n      }\n",
         "excerpt_sha256": "709b1209e84d78cd5e474de38b1ab9927ef26256e95b3853c791dd7a4118b203",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 15943,
-        "line_start": 15935,
+        "line_end": 16414,
+        "line_start": 16406,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -995,8 +995,8 @@
         "excerpt": "      else if decode_execute64_match_710(inst) then {\n        // L.BSTART.STD | L.BSTART.STD COND, <label> | {'file': 'opcodes/lx_64_prefix.opc', 'line': 203}\n        let simm : bits(42) = part1[31..15] @ part0[31..7];\n        decoded_block_target_pc_shadow = decode_block_target42(simm);\n        decoded_block_type_shadow = 0b0000;\n        decoded_block_xfer_kind_shadow = block_xfer_cond();\n        decoded_block_contract_kind_shadow = 0b0000;\n        exec_bstart_std()\n      }\n",
         "excerpt_sha256": "1752c598bfa0e8a6cef8a3078c00914e36528c20b915d4b0aa4d289aac94fd10",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 15952,
-        "line_start": 15944,
+        "line_end": 16423,
+        "line_start": 16415,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -1068,8 +1068,8 @@
         "excerpt": "      else if decode_execute64_match_711(inst) then {\n        // L.BSTART.STD | L.BSTART.STD DIRECT, <label> | {'file': 'opcodes/lx_64_prefix.opc', 'line': 201}\n        let simm : bits(42) = part1[31..15] @ part0[31..7];\n        decoded_block_target_pc_shadow = decode_block_target42(simm);\n        decoded_block_type_shadow = 0b0000;\n        decoded_block_xfer_kind_shadow = block_xfer_direct();\n        decoded_block_contract_kind_shadow = 0b0000;\n        exec_bstart_std()\n      }\n",
         "excerpt_sha256": "5fb716ecf11be1df170f3ac3282b9a657f3c26282888b14c11295f356840cb98",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 15961,
-        "line_start": 15953,
+        "line_end": 16432,
+        "line_start": 16424,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -1141,8 +1141,8 @@
         "excerpt": "      else if decode_execute64_match_712(inst) then {\n        // L.BSTART.STD | L.BSTART.STD CALL, <label> | {'file': 'opcodes/lx_64_prefix.opc', 'line': 202}\n        let simm : bits(42) = part1[31..15] @ part0[31..7];\n        decoded_block_target_pc_shadow = decode_block_target42(simm);\n        decoded_block_type_shadow = 0b0000;\n        decoded_block_xfer_kind_shadow = block_xfer_call();\n        decoded_block_contract_kind_shadow = 0b0000;\n        exec_bstart_std()\n      }\n",
         "excerpt_sha256": "89745648dbd9c0ea0be53800c35bb64b4bc1acf62b7288e8781126c32ce67409",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 15970,
-        "line_start": 15962,
+        "line_end": 16441,
+        "line_start": 16433,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -1214,8 +1214,8 @@
         "excerpt": "      else if decode_execute64_match_713(inst) then {\n        // L.BSTART.STD | L.BSTART.STD FALL<, fixup_label> | {'file': 'opcodes/lx_64_prefix.opc', 'line': 204}\n        let simm : bits(42) = part1[31..15] @ part0[31..7];\n        decoded_block_target_pc_shadow = decode_block_target42(simm);\n        decoded_block_type_shadow = 0b0000;\n        decoded_block_xfer_kind_shadow = block_xfer_fall();\n        decoded_block_contract_kind_shadow = 0b0000;\n        exec_bstart_std()\n      }\n",
         "excerpt_sha256": "bf81be5bc9b19ead1dd29e918eb457ec01053990bcab971321949746e5322665",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 15979,
-        "line_start": 15971,
+        "line_end": 16450,
+        "line_start": 16442,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -1287,8 +1287,8 @@
         "excerpt": "      else if decode_execute64_match_714(inst) then {\n        // L.BSTART.SYS | L.BSTART.SYS FALL<, fixup_label> | {'file': 'opcodes/lx_64_prefix.opc', 'line': 205}\n        let simm : bits(42) = part1[31..15] @ part0[31..7];\n        decoded_block_target_pc_shadow = decode_block_target42(simm);\n        decoded_block_type_shadow = 0b0001;\n        decoded_block_xfer_kind_shadow = block_xfer_fall();\n        decoded_block_contract_kind_shadow = 0b0000;\n        exec_bstart_sys()\n      }\n",
         "excerpt_sha256": "0487a1b95fea1c29ea30d62f9ae36b6c3a9eddfcd92098a8ff2dc67e371df4aa",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 15988,
-        "line_start": 15980,
+        "line_end": 16459,
+        "line_start": 16451,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "calls-sail-helper",
@@ -1360,8 +1360,8 @@
         "excerpt": "  else if decode_execute32_opcode_0b0110001_funct3_0b001_match_1(inst) then {\n    // MCOPY.DL | MCOPY.DL [RegSrc0, RegSrc1, RegSrc2], ->{t, u, Rd} | unsupported executable subset\n    trap_illegal_inst(read_pc_or_tpc())\n  }\n",
         "excerpt_sha256": "812b6c8195c6af60a7406b93175f44f14aa880d9cf9ccdc2f75c04efd4ff3587",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 3607,
-        "line_start": 3604,
+        "line_end": 3763,
+        "line_start": 3760,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "traps-in-sail-executable-subset",
@@ -1442,8 +1442,8 @@
         "excerpt": "  else if decode_execute32_opcode_0b0110001_funct3_0b001_match_2(inst) then {\n    // MCOPY.DS | MCOPY.DS [RegSrc0, RegSrc1, RegSrc2], ->{t, u, Rd} | unsupported executable subset\n    trap_illegal_inst(read_pc_or_tpc())\n  }\n",
         "excerpt_sha256": "77a7c923fac9ef5c117b65d7f6c440cd7bf811e8af2296651546e925aab7cd32",
         "generator_path": "tools/isa/gen_sail_decode.py",
-        "line_end": 3611,
-        "line_start": 3608,
+        "line_end": 3767,
+        "line_start": 3764,
         "package_path": "model/decode/decode.sail"
       },
       "disposition": "traps-in-sail-executable-subset",
@@ -1517,57 +1517,57 @@
     "exec_bstart_fp": {
       "excerpt": "function exec_bstart_fp() -> unit = { exec_bstart() }\n",
       "excerpt_sha256": "46c9e6333760dc6b2ca31005b0041b80a280551d609f33e786ea4a71386b58bb",
-      "file_sha256": "1615c30eb9b52c18b65e64ee55ce0d350b4f754a140ad64dd3c22a307459f4f3",
-      "line_end": 3025,
-      "line_start": 3025,
+      "file_sha256": "63a471135d19fa33d84ed3227586c4ecd9be4d8f0f89532921d04d35aa9c5cd7",
+      "line_end": 3073,
+      "line_start": 3073,
       "path": "model/execute/execute.sail"
     },
     "exec_bstart_std": {
       "excerpt": "function exec_bstart_std() -> unit = { exec_bstart() }\n",
       "excerpt_sha256": "5a1da489f7a0618c78c9c3193059787d27afc51c5dddc9341309484173a7e8b7",
-      "file_sha256": "1615c30eb9b52c18b65e64ee55ce0d350b4f754a140ad64dd3c22a307459f4f3",
-      "line_end": 3024,
-      "line_start": 3024,
+      "file_sha256": "63a471135d19fa33d84ed3227586c4ecd9be4d8f0f89532921d04d35aa9c5cd7",
+      "line_end": 3072,
+      "line_start": 3072,
       "path": "model/execute/execute.sail"
     },
     "exec_bstart_sys": {
       "excerpt": "function exec_bstart_sys() -> unit = { exec_bstart() }\n",
       "excerpt_sha256": "7566905bf6dfe29f75d68329c6a911c8d28ace8ad7b449a6dfc9ea134b2e849a",
-      "file_sha256": "1615c30eb9b52c18b65e64ee55ce0d350b4f754a140ad64dd3c22a307459f4f3",
-      "line_end": 3026,
-      "line_start": 3026,
+      "file_sha256": "63a471135d19fa33d84ed3227586c4ecd9be4d8f0f89532921d04d35aa9c5cd7",
+      "line_end": 3074,
+      "line_start": 3074,
       "path": "model/execute/execute.sail"
     },
     "exec_hl_bstart_call": {
       "excerpt": "function exec_hl_bstart_call(uimm5 : bits(5)) -> unit = {\n  exec_fused_bstart_call(uimm5, sail_zeros(64) + 4)\n}\n",
       "excerpt_sha256": "ee12c5ca251f34a53e26a576e788df8b76a10a2844c035d4fc688658ecd7f689",
-      "file_sha256": "1615c30eb9b52c18b65e64ee55ce0d350b4f754a140ad64dd3c22a307459f4f3",
-      "line_end": 3129,
-      "line_start": 3127,
+      "file_sha256": "63a471135d19fa33d84ed3227586c4ecd9be4d8f0f89532921d04d35aa9c5cd7",
+      "line_end": 3169,
+      "line_start": 3167,
       "path": "model/execute/execute.sail"
     },
     "exec_hl_bstart_fp": {
       "excerpt": "function exec_hl_bstart_fp() -> unit = { exec_bstart() }\n",
       "excerpt_sha256": "f1bb59b33d4b9e3d3e002ed92a528bb43817e50a4f89d81cdc4be1d8426bafe2",
-      "file_sha256": "1615c30eb9b52c18b65e64ee55ce0d350b4f754a140ad64dd3c22a307459f4f3",
-      "line_end": 3132,
-      "line_start": 3132,
+      "file_sha256": "63a471135d19fa33d84ed3227586c4ecd9be4d8f0f89532921d04d35aa9c5cd7",
+      "line_end": 3172,
+      "line_start": 3172,
       "path": "model/execute/execute.sail"
     },
     "exec_hl_bstart_std": {
       "excerpt": "function exec_hl_bstart_std() -> unit = { exec_bstart() }\n",
       "excerpt_sha256": "5ba5d92ee7ad86645e95a0d5b15d7015e1602e0d193213ad8bc0aae6dc9803e5",
-      "file_sha256": "1615c30eb9b52c18b65e64ee55ce0d350b4f754a140ad64dd3c22a307459f4f3",
-      "line_end": 3131,
-      "line_start": 3131,
+      "file_sha256": "63a471135d19fa33d84ed3227586c4ecd9be4d8f0f89532921d04d35aa9c5cd7",
+      "line_end": 3171,
+      "line_start": 3171,
       "path": "model/execute/execute.sail"
     },
     "exec_hl_bstart_sys": {
       "excerpt": "function exec_hl_bstart_sys() -> unit = { exec_bstart() }\n",
       "excerpt_sha256": "30d0b3d4c319e7227c73f8559f4add35fe8164ad95a711d8a16587d882bef0b4",
-      "file_sha256": "1615c30eb9b52c18b65e64ee55ce0d350b4f754a140ad64dd3c22a307459f4f3",
-      "line_end": 3133,
-      "line_start": 3133,
+      "file_sha256": "63a471135d19fa33d84ed3227586c4ecd9be4d8f0f89532921d04d35aa9c5cd7",
+      "line_end": 3173,
+      "line_start": 3173,
       "path": "model/execute/execute.sail"
     }
   },
