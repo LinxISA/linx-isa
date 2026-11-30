@@ -39,7 +39,6 @@ Submodule map:
 - `compiler/llvm` -> `LinxISA/llvm-project`
 - `emulator/qemu` -> `LinxISA/qemu`
 - `kernel/linux` -> `LinxISA/linux`
-- `rtl/LinxCore` -> `LinxISA/LinxCore`
 - `tools/pyCircuit` -> `LinxISA/pyCircuit`
 - `lib/glibc` -> `LinxISA/glibc`
 - `lib/musl` -> `LinxISA/musl`

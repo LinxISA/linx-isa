@@ -81,7 +81,7 @@ Expected outcome:
 ## Scenario 2: Leaf Fix Then Repin
 
 Use this when the problem belongs to `compiler/llvm`, `emulator/qemu`,
-`kernel/linux`, `lib/*`, `rtl/LinxCore`, or `tools/pyCircuit`.
+`kernel/linux`, `lib/*`, the hardware integration lane, or `tools/pyCircuit`.
 
 1. Confirm the leaf owner and leaf gate first.
 2. Fix the issue in the owning leaf module.
@@ -188,7 +188,7 @@ bash tools/bringup/run_runtime_convergence.sh --lane external --run-id <run-id-e
 
 Use `omx team` when this requires durable multi-owner work with separate
 checklists and evidence streams. Keep lanes aligned with manifest owners such as
-`arch`, `llvm`, `qemu`, `linux`, `libc`, `linxcore`, `pycircuit`, and
+`arch`, `llvm`, `qemu`, `linux`, `libc`, `rtl`, `pycircuit`, and
 `integration`.
 
 ## Scenario 6: Skill Sync and Reusable Knowledge

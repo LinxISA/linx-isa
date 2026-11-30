@@ -19,6 +19,9 @@ theme:
   logo: assets/linxisa-logo.svg
   favicon: assets/linxisa-favicon.svg
 
+hooks:
+  - tools/docs/public_site.py
+
 plugins:
   - search
 

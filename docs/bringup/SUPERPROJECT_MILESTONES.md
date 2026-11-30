@@ -62,7 +62,7 @@ Done means:
 ### CORE-M04 RTL / Model / Trace Parity
 
 Goal:
-- LinxCore, pyCircuit, and LinxTrace parity gates are green enough to stop being first blockers.
+- Implementation, model, and trace parity gates are green enough to stop being first blockers.
 
 Done means:
 - required RTL/model/trace gates pass on the active lane

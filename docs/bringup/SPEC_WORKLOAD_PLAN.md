@@ -14,7 +14,7 @@ The canonical taxonomy is capability-based:
 - **Bringup Subset**: first useful SPEC subset for runtime debugging.
 - **Hosted Runtime**: shared musl / dynamic-loader path for hosted benches.
 - **Subset Closure**: bringup subset passes qemu + specdiff on required transports.
-- **Scale-Out**: promotion set closure and LinxCore xcheck.
+- **Scale-Out**: promotion set closure and implementation cross-check.
 
 ## Policy Sets
 
@@ -150,12 +150,12 @@ Primary evidence:
 
 Goal:
 - The promotion set runs successfully on the runtime lane and is ready for
-  LinxCore trace/xcheck expansion.
+  implementation trace and cross-check expansion.
 
 Done means:
 - `spec_policy.promotion_required` is green on the promoted transport policy.
 - phase-b static image prep is reproducible for the promotion set.
-- LinxCore xcheck suite generation and report lane are green enough for
+- Implementation cross-check suite generation and report lane are green enough for
   promotion.
 
 Primary evidence:

@@ -14,7 +14,7 @@ Pinned ecosystem repos:
 - `compiler/llvm`
 - `emulator/qemu`
 - `kernel/linux`
-- `rtl/LinxCore`
+- `rtl/` (pinned hardware implementation dependency)
 - `tools/pyCircuit`
 - `lib/glibc`
 - `lib/musl`

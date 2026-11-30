@@ -18,6 +18,9 @@ theme:
   name: material
   language: en
 
+hooks:
+  - tools/docs/public_site.py
+
 plugins:
   - search
 

@@ -93,7 +93,7 @@ these files. The list is ordered from most critical to least.
 |---|---|
 | `docs/archive/design-updates/README.md` | Update "normative instruction catalog" path. |
 | `docs/zh/archive/design-updates/README.md` | Same, Chinese version. |
-| `rtl/LinxCore/docs/archive/v0.3/README.md` | Update the active uop classification pointer. |
+| Hardware implementation documentation | Update the active uop classification pointer through the internal integration checklist. |
 
 ### Tier 4 — Non-critical / best-effort
 
@@ -150,8 +150,8 @@ python3 tools/isa/gen_ssr_adoc.py --profile v<new> --out-dir docs/architecture/i
 python3 tools/bringup/check_avs_contract.py --matrix avs/linx_avs_v1_test_matrix.yaml
 python3 tools/bringup/check_avs_profile_closure.py --matrix avs/linx_avs_v1_test_matrix.yaml --status avs/linx_avs_v1_test_matrix_status.json --tier pr
 
-# Architecture contract
-python3 tools/bringup/check_linxcore_arch_contract.py --root . --strict
+# Hardware implementation contract
+# Run the internal integration gate associated with the selected hardware pin.
 ```
 
 Then grep for the old version string across the repo to catch stragglers:

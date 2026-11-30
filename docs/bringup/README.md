@@ -59,7 +59,6 @@ Recommended defaults for an in-tree (pinned) checkout:
 - `QEMU_ROOT` = `${LINXISA_ROOT}/emulator/qemu`
 - `LINUX_ROOT` = `${LINXISA_ROOT}/kernel/linux`
 - `PYCIRCUIT_ROOT` = `${LINXISA_ROOT}/tools/pyCircuit`
-- `LINXCORE_ROOT` = `${LINXISA_ROOT}/rtl/LinxCore`
 - `GLIBC_ROOT` = `${LINXISA_ROOT}/lib/glibc`
 - `MUSL_ROOT` = `${LINXISA_ROOT}/lib/musl`
 

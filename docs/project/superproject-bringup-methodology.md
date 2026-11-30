@@ -31,7 +31,7 @@ Canonical responsibilities:
 - Record explicit waivers in `docs/bringup/agent_runs/waivers.yaml`.
 
 The superproject should not become a shadow copy of `llvm`, `qemu`, `linux`,
-`glibc`, `musl`, `LinxCore`, or `pyCircuit`. If a bug lives in a leaf module,
+`glibc`, `musl`, the hardware implementation, or `pyCircuit`. If a bug lives in a leaf module,
 fix it in that module first, then repin the superproject.
 
 ## Core Design Principles
@@ -157,7 +157,7 @@ its own primary responsibility.
 | Emulator | `emulator/qemu` | runtime AVS, strict system, opcode sync |
 | Kernel | `kernel/linux` | initramfs smoke/full boot, `vmlinux` closure |
 | Libraries | `lib/glibc`, `lib/musl` | libc stage gates, runtime smoke |
-| RTL | `rtl/LinxCore` | stage/connectivity lint, cosim, perf floor |
+| RTL | hardware integration (`rtl/`) | stage/connectivity lint, cosim, perf floor |
 | Model | `tools/pyCircuit` | model diff, interface contract |
 | Integration | superproject | strict cross-repo closure, dual-lane parity |
 
@@ -441,7 +441,7 @@ Examples:
 - compile coverage failure -> `compiler/llvm`
 - strict system/runtime failure -> `emulator/qemu`
 - Linux boot failure -> `kernel/linux`
-- cosim or perf-floor failure -> `rtl/LinxCore`
+- cosim or perf-floor failure -> hardware integration lane
 
 ### Integration failures last
 

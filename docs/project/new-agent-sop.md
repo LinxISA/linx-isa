@@ -132,7 +132,7 @@ If the first failing gate is here, start in this module:
 | runtime AVS, strict system, opcode sync | `emulator/qemu` |
 | Linux smoke/full boot, `vmlinux` build | `kernel/linux` |
 | musl/glibc runtime or build closure | `lib/musl`, `lib/glibc` |
-| cosim, stage/connectivity, perf floor | `rtl/LinxCore` |
+| cosim, stage/connectivity, perf floor | hardware integration lane (`rtl/`) |
 | model diff, interface contract | `tools/pyCircuit` |
 | contract docs, architecture lint, AVS contract | `isa`, `docs` |
 | lane parity, gate consistency, evidence packaging | superproject |

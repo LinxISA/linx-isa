@@ -142,7 +142,7 @@ evidence 机制串起来。
 
 \begin{itemize}
   \item 不把 \texttt{compiler/llvm}、\texttt{emulator/qemu}、\texttt{kernel/linux}、
-  \texttt{rtl/LinxCore}、\texttt{tools/pyCircuit}、\texttt{lib/glibc}、
+  硬件实现、\texttt{tools/pyCircuit}、\texttt{lib/glibc}、
   \texttt{lib/musl} 变成“只在 superproject 修补”的影子副本；
   \item 不用 superproject 层 workaround 掩盖 leaf module 的真实缺陷；
   \item 不把状态 markdown 当作比 canonical JSON 更高的真相源。
@@ -261,7 +261,7 @@ Compiler & \texttt{compiler/llvm} & compile AVS、coverage、tool build closure 
 Emulator & \texttt{emulator/qemu} & runtime AVS、strict system、opcode sync \\
 Kernel & \texttt{kernel/linux} & initramfs smoke/full boot、\texttt{vmlinux} build closure \\
 Library & \texttt{lib/glibc}, \texttt{lib/musl} & libc stage gates、runtime smoke \\
-RTL & \texttt{rtl/LinxCore} & lint、cosim、perf floor \\
+RTL & 硬件集成（\texttt{rtl/}） & lint、cosim、perf floor \\
 Model & \texttt{tools/pyCircuit} & model diff、interface contract \\
 Integration & superproject & strict cross-repo closure、dual-lane parity \\
 \bottomrule
@@ -523,7 +523,7 @@ compile AVS、coverage、LLVM binutils & \texttt{compiler/llvm} \\
 runtime AVS、strict system、opcode sync & \texttt{emulator/qemu} \\
 Linux smoke/full boot、\texttt{vmlinux} build & \texttt{kernel/linux} \\
 musl/glibc runtime 或 build closure & \texttt{lib/musl}, \texttt{lib/glibc} \\
-cosim、stage/connectivity、perf floor & \texttt{rtl/LinxCore} \\
+cosim、stage/connectivity、perf floor & 硬件集成通道 \\
 model diff、interface contract & \texttt{tools/pyCircuit} \\
 contract docs、architecture lint、AVS contract & \texttt{isa}, \texttt{docs} \\
 lane parity、gate consistency、evidence packaging & superproject \\
@@ -731,7 +731,7 @@ python3 tools/bringup/check_gate_consistency.py \
 \texttt{kernel/linux} & \texttt{vmlinux} build、initramfs smoke/full boot \\
 \texttt{lib/glibc} & 当前 profile 下适用的 G1a/G1b stage gate \\
 \texttt{lib/musl} & build closure 与 runtime smoke \\
-\texttt{rtl/LinxCore} & 当前 phase 下对应的 lint/cosim/perf gate \\
+硬件集成（\texttt{rtl/}） & 当前 phase 下对应的 lint/cosim/perf gate \\
 \texttt{tools/pyCircuit} & interface contract 与 model diff \\
 \texttt{isa}, \texttt{docs} & contract check 和相关生成工件刷新 \\
 \bottomrule
