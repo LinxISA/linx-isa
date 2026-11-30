@@ -15,7 +15,7 @@ git -C <需要的子模块> checkout --detach <已评审提交>
 - `compiler/llvm`
 - `emulator/qemu`
 - `kernel/linux`
-- `rtl/LinxCore`
+- `rtl/`（固定的硬件实现依赖）
 - `tools/pyCircuit`
 - `lib/glibc`
 - `lib/musl`

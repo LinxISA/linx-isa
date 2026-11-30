@@ -8,12 +8,14 @@ import json
 import sys
 from pathlib import Path
 
+from public_site import engineering_only
+
 
 ISA_MANUAL_EXCLUDES = {".bundle", "build", "vendor"}
 
 
 def _excluded(rel: Path) -> bool:
-    if rel.parts and rel.parts[0] == "archive":
+    if engineering_only(rel.as_posix()) or (rel.parts and rel.parts[0] == "archive"):
         return True
     return (
         len(rel.parts) >= 3

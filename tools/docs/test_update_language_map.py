@@ -21,6 +21,7 @@ class LanguageMapTest(unittest.TestCase):
                 "index.md",
                 "isa/header/B.IOS.md",
                 "archive/v0.57/old.md",
+                "bringup/agent_runs/checklists/architecture_docs.md",
                 "architecture/isa-manual/vendor/dependency.md",
             ):
                 (root / "docs" / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -41,6 +42,8 @@ class LanguageMapTest(unittest.TestCase):
             self.assertEqual(mapping["/zh/"], "/")
             self.assertEqual(mapping["/isa/header/B.IOS/"], "/zh/isa/header/B.IOS/")
             self.assertEqual(mapping["/zh/isa/header/B.IOS/"], "/isa/header/B.IOS/")
+            self.assertNotIn("/bringup/agent_runs/checklists/architecture_docs/", mapping)
+            self.assertNotIn("/zh/bringup/agent_runs/checklists/architecture_docs/", mapping)
             self.assertFalse(any("archive" in route for route in mapping))
             self.assertFalse(any("vendor" in route for route in mapping))
 

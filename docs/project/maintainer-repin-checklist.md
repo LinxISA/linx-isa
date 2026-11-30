@@ -155,7 +155,7 @@ Use this table to avoid under-testing a repin.
 | `kernel/linux` | `vmlinux` build, initramfs smoke/full boot |
 | `lib/glibc` | G1a/G1b stage gates that apply to the current profile |
 | `lib/musl` | build closure and runtime smoke as applicable |
-| `rtl/LinxCore` | lint/cosim/perf gates appropriate to the phase |
+| hardware integration (`rtl/`) | lint/cosim/perf gates appropriate to the phase |
 | `tools/pyCircuit` | interface contract and model-diff surfaces |
 | `isa`, `docs` | contract checks and any generated artifact refresh they imply |
 

@@ -10,7 +10,7 @@ This is the canonical navigation contract for contributors and agents.
 - `compiler/` — compiler-side submodules (`compiler/llvm`, `compiler/ptoas`)
 - `emulator/` — upstream QEMU submodule (`emulator/qemu`)
 - `kernel/` — upstream Linux submodule (`kernel/linux`)
-- `rtl/` — LinxCore submodule (`rtl/LinxCore`) + rtl notes
+- `rtl/` — pinned hardware implementation dependency and RTL notes
 - `tools/` — generators, regression, models, and the Linx TileOP API submodule
 - `workloads/` — benchmark runners + generated artifacts + PTO kernels submodule
 - `isa/` — ISA source of truth and generated catalogs

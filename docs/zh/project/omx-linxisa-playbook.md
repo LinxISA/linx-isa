@@ -81,7 +81,7 @@ $ralplan "Approve module scope, gate order, repin policy, and closeout evidence 
 ## 场景 2：Leaf Fix 然后 Repin
 
 当问题属于`compiler/llvm`、`emulator/qemu`时使用此，
-`kernel/linux`、`lib/*`、`rtl/LinxCore` 或 `tools/pyCircuit`。1. 首先确认叶子所有者和叶子门。
+`kernel/linux`、`lib/*`、硬件集成通道或 `tools/pyCircuit`。1. 首先确认叶子所有者和叶子门。
 2.修复所属叶子模块中的问题。
 3. 重新运行叶子校样，直至其变成绿色。
 4. 仅重新固定预期的子模块 SHA。
@@ -151,7 +151,7 @@ bash tools/bringup/run_runtime_convergence.sh --lane external --run-id <run-id-e
 
 当需要持久的多所有者与单独的工作时，请使用 `omx team`
 检查表和证据流。保持车道与舱单所有者保持一致，例如
-`arch`、`llvm`、`qemu`、`linux`、`libc`、`linxcore`、`pycircuit` 和
+`arch`、`llvm`、`qemu`、`linux`、`libc`、`rtl`、`pycircuit` 和
 `integration`。
 
 ## 场景 5：技能同步和可重用知识

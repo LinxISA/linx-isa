@@ -8,7 +8,7 @@
 - 最新规范报告生成：`2026-04-18 02:11:34Z`
 - 规范报告：`docs/bringup/gates/latest.json`
 - 最新的诊断严格重新运行：`2026-04-17-r7-pin-recovery`（非规范；BusyBox rootfs 跳过以暴露 `docs/bringup/gates/logs/2026-04-17-r7-pin-recovery/pin/reg_strict_cross_repo.log` 中的下游阻止程序）
-- 签入的规范报告现在包括 4 月 18 日的针道恢复证据。它清除了 AVS PR 层关闭、模型差异、灵犀Core/Testbench/Trace/pyCircuit 叶 PR 门、glibc 运行时、musl 运行时、PTO 奇偶校验和 TSVC 仅编译 PR 覆盖范围的过时的 3 月错误拦截器。
+- 签入的规范报告现在包括 4 月 18 日的针道恢复证据。它清除了 AVS PR 层关闭、模型差异、下游组件验证门、glibc 运行时、musl 运行时、PTO 奇偶校验和 TSVC 仅编译 PR 覆盖范围的过时的 3 月错误拦截器。
 - 主动治理阶段仍为`LINUX-RUNTIME`； `docs/bringup/agent_runs/waivers.yaml` 不包含任何豁免。
 - 最新的非规范 Linux 烟雾诊断：2026 年 5 月 17 日，本地启动迭代远远超过了 DT、percpu、日志缓冲区、proc/ns/pidfs 伪文件系统设置以及 `rest_init()` 之前的后期初始化通道。实时边界现在是 `rest_init()` 之后的第一次任务创建切换，特别是 灵犀 tiny-RCU 配置上的 `user_mode_thread()` / `kernel_clone()` / `copy_process()`。
 

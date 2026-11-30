@@ -17,10 +17,6 @@
       "source_sha256": "e6b385ce7bc344a4ef4d41b5373d90c0e9c419e8687fd539ed8d26c6d845492c",
       "translation_sha256": "1f7e1d144f2f0425d67dfe036e9ece372aea7da46f913f139ded71c92d33ebaa"
     },
-    "architecture/linxcore-unified-ai-render-gpgpu.md": {
-      "source_sha256": "9871dd404ded3b2c153658a87de91a2d87554116bb3087806ba253e3a7c11387",
-      "translation_sha256": "595ae868408d985c480878d54163159c139df782fa26c289bcd7453a1c44510f"
-    },
     "architecture/research/linx-simt-alt-compiler-gap-analysis.md": {
       "source_sha256": "fdc0d71b16ff7030d91ec756b52690072a6288bd70ed5f1547f8e5d901875e2e",
       "translation_sha256": "01f410e30bb831b3d5ed1c2fd7f6dead644c4978612e91487fc12e6a6e11a208"
@@ -194,8 +190,8 @@
       "translation_sha256": "66b76c88aab7655b3091a0708704364b7ad7ec669ab7af6e9da6649ae5ee9785"
     },
     "bringup/GETTING_STARTED.md": {
-      "source_sha256": "1001f16f41e29de934e050c2b6f641bbd417eb2f967dc3e4fe9c575cdf6e00fc",
-      "translation_sha256": "b31ec50d374ff9f9d56378f30f3412781f8fe680221eb848c06c708eb01422bd"
+      "source_sha256": "de139e32c608a7e3a0d860037e1528cf5fd6c9ad889f8686648a687cac588b47",
+      "translation_sha256": "ce75217089f045cbb103c95ae9688cea41485d32dc43dd38bc952796f7ae2265"
     },
     "bringup/ISA_GAP_ANALYSIS.md": {
       "source_sha256": "f0ed901afd4e21f2c714f350fb18bd7ac699e92b5b440e921e80295295a85a90",
@@ -207,15 +203,15 @@
     },
     "bringup/MATURITY_PLAN.md": {
       "source_sha256": "4f8cea8f6d5a59242c702072cb3d8806801c735509723eb44c8f7952da4b5021",
-      "translation_sha256": "900c546670f0c22d80d7d8e01bdff8d4ee2987a41f3516254abcb01011648313"
+      "translation_sha256": "37d4041610ed84b927f31ad8473600cd1b3b37f07e68fe7cc6db5c673f75ef5e"
     },
     "bringup/PROGRESS.md": {
       "source_sha256": "200ebcaf872dc970a218eeab0fd1deb3810bd57b88bdd70f620388e055087370",
       "translation_sha256": "751423c5a4abecbc8af0a7b90763c9cf03b2b29e39ea546e0f3574d8120956ad"
     },
     "bringup/README.md": {
-      "source_sha256": "5828c2818d24287582376ebf4788b8a2c1022fcb6bc34976335f6cc70cc2e7b5",
-      "translation_sha256": "6ed81eae7f61d5a84f37fcc2c9293e84fc6ab8fa9c28a402abc041c38d6a0009"
+      "source_sha256": "54e8fd8f928e3124b9847728dd46453f3315ad740dda13ea4fcfad0a7550a901",
+      "translation_sha256": "5d76f38cb68ab67030140c17d17352c6a05881006760d02a42566039fc4bb2c0"
     },
     "bringup/SIMT_COMPILER_MATURITY_PLAN.md": {
       "source_sha256": "02471b8b1fdacd53ae28dd52f1d454128eb2d95e80dc2ae6f92bd841962663c4",
@@ -7994,32 +7990,32 @@
       "translation_sha256": "92f0f26006a1a284b77673694e0b23b7a5297872a37adcb4fc4217ad969b44af"
     },
     "project/maintainer-repin-checklist.md": {
-      "source_sha256": "399ae840c5ded081c1a57c3ab10b62f3639f393b447e19c10684dbc0359989f5",
-      "translation_sha256": "51e8c34ff5d9689ce2b067be5202288055bc04ef90325be1fef5c7ea3d253f41"
+      "source_sha256": "f5128ff74ed4394d8b74192ec8c758dfe9c934f145ce0d3fbba9b92714a8892d",
+      "translation_sha256": "a0a726129f84bdfe420d668a3b427f9cf1c8146831a3f6b8b901f86a05be5d7c"
     },
     "project/navigation.md": {
-      "source_sha256": "baf154e513cb53d4e97e4fd04ba3f7b5eedfcf08e29b243bb3cec52c6cc5a258",
-      "translation_sha256": "70113ee7f02e255dea3b85e3dd35edd0acc3a795dd661a8e44a4fb9a3c491285"
+      "source_sha256": "3399274d087385be5054b0ed800fe1a08163f32f2f643e32a248da749b18e4b9",
+      "translation_sha256": "b8d5a1a4961aedcde951610db2688e28dc1c922e059b89594deab0b9ab7ecfd5"
     },
     "project/new-agent-sop.md": {
-      "source_sha256": "92594d31746bad2a17c87e7d2cff14292dec5764ce15d30b8c178de99d16c623",
-      "translation_sha256": "6e63ef23b3063997b49217ed6c6f31507fe9119a2be84e9ce5c03fb5613d0a9e"
+      "source_sha256": "98f12464eead545ef9d29624dbecd8e0090dc1a7eb1c1e3f7c21c5876edf5315",
+      "translation_sha256": "c39aafa2b79af4ffdbb5ddd902cc0037376eba719e548f171152d28ebbe2ed0d"
     },
     "project/omx-linxisa-playbook.md": {
-      "source_sha256": "25cf8d598240b9fd282816538d57f43f7a71a62518720577ceddec2415017de8",
-      "translation_sha256": "7edf21cd3f7e18e08d9bc2f84b47083e5b85868ccd358472177aaea6b811ec62"
+      "source_sha256": "552e22d5bba8f3fbce1e5836ba3b4ad08d9e43d1af521bedc735ff76d0ba8a1f",
+      "translation_sha256": "6668d906df69413277696579477aa6840b6af673cd342d14e2d497f6013401c6"
     },
     "project/omx-linxisa-prompt-templates.md": {
       "source_sha256": "aa3e95c439fa472aff6d3c10374454f699840694f871a4558d319442d12c676a",
       "translation_sha256": "899bacb3908bdeb32d77030d39cfac901dd6b1004a6958ad0b15b766e011201a"
     },
     "project/repository-flow.md": {
-      "source_sha256": "c92eb6183baf960092fcc2f095afb4a41d97743a66e299d2761c8db9092aaba8",
-      "translation_sha256": "9c03c5726166c1101479c78fba5bf63a250f2572d6048f7bb5ea41eecf1d5fd8"
+      "source_sha256": "0ee2bb6b9cfe2ae7dc7fcd3a1189e3059e668f5660fb068e9458f73155ddb568",
+      "translation_sha256": "752e8c48b4cb45dc3595b3529f498bc5c8fe0d994295fc8e96ffaeb95a489c0b"
     },
     "project/superproject-bringup-methodology.md": {
-      "source_sha256": "53c039fbbd667cb5ed81501770b1ecd762c8e3ebfaade00f4edb9fa188129736",
-      "translation_sha256": "1f6424377b984d7edef21bbd3ebe6e8e9662acb9c47fddd5e48fb0ebdd0bee7c"
+      "source_sha256": "c9f064c22c648e42b060a7b4a5413fc1153532c0742f2e0f870c9b8c361fb6ad",
+      "translation_sha256": "78e46c3c863649b5c412aa36768392b67d447e09e98f64867ff995da9bfb8bbf"
     },
     "reference/README.md": {
       "source_sha256": "0ad5375c33ccb4d1885db7208d895bd50984eb6f03b1313bba97a27c2aa7b33c",
@@ -8046,7 +8042,7 @@
       "translation_sha256": "92430feb9310507e8797baeb06ecd60a526168fcb8534a9cc4b5644b11eb8767"
     },
     "releases/v0.57.0.md": {
-      "source_sha256": "af220900a73abf84019cc5df87c38d375759425e23e9c68d4ecc776dc805c61e",
+      "source_sha256": "260a3ab5ace2d2eb149ab267e8992bfaeaac59f1d97b11340fbe6ccafcc8c267",
       "translation_sha256": "7cb5026095e18315599fbd3609707c86f804da22047871de5d256527f6022d0c"
     },
     "releases/v0.58.0.md": {
@@ -8054,8 +8050,8 @@
       "translation_sha256": "fc02ae6f178b2aa38a2a71b97f9fae91e55e884d204a326d72ba06f32aeb7279"
     },
     "releases/v0.58.1.md": {
-      "source_sha256": "e0db42b5b2cafe46ddd21c9288f72fbf9867728dc8e04afa193d54f7153c67ce",
-      "translation_sha256": "3d206f232f77774e0d03ae3416b8c11631e0e09b1a95d4993314856a14b9cfb1"
+      "source_sha256": "2a3ea20bd55e30ac9277d3fbbb37d6a9c99f7e6514bfe5c2f3c6702493c888e9",
+      "translation_sha256": "6c44148ca37fd25158c2d69bb5555b8edcab69280438520b6cebc5fd4efd5d3a"
     },
     "releases/v0.58.3.md": {
       "source_sha256": "c130ae010d1d7fcbc478e872514060a3b16de569ff67ac41a8c7b44ddee35a31",
