@@ -1,0 +1,4 @@
+{
+  "RegDataLow": {"widths": [5], "namespace": "register-or-identifier"},
+  "RegDataHigh": {"widths": [5], "namespace": "register-or-identifier"}
+}

@@ -32,3 +32,7 @@ Architecture-facing documentation lives under `docs/architecture/`.
   notes are context only and must not be used as the live contract or an agent
   entry point.
 - Planning pages may live alongside canonical pages when they define the staged path to a future contract freeze; they must state clearly whether they are normative.
+
+## Development candidates
+
+- [GQM command functions, Reg5 operands and Sail execution](gqm-function-encoding.md)
