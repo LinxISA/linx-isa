@@ -1,0 +1,6 @@
+{
+  "HL.QPUSH": "Q_PUSH",
+  "HL.QPOP": "Q_POP",
+  "HL.QINIT": "Q_MANAGE",
+  "HL.QRMNCNT": "Q_MANAGE"
+}

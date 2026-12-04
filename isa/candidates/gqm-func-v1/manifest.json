@@ -1,0 +1,31 @@
+{
+  "schema": "linxisa.gqm_func_candidate.v1",
+  "baseline_commit": "9f966170851f345ae153d65ff9a3fbfb97b15af2",
+  "published_catalog_sha256": {
+    "isa/v0.59/linxisa-v0.59.json": "490defb827d2aecd5c63fe231467d2a3416e5ce0361b65a65f507d9fab08079c",
+    "isa/v0.59.2/linxisa-v0.59.2.json": "1a5a03168a7c9af5b6d47aed20eff65acab902973c3477e1268618881a16ac82"
+  },
+  "profile": "gqm-func-v1-candidate",
+  "root": "0x007d000e",
+  "retired_candidate_forms": ["HL.QMT", "HL.QPUSH", "HL.QPOP"],
+  "fields": {
+    "width": {"bits": [43, 43], "active_values": [0], "reserved_values": [1]},
+    "aq": {"bits": [42, 42]},
+    "rl": {"bits": [41, 41]},
+    "data_lane_40_36": {"bits": [40, 36], "roles": {"PUSH": "low source", "POP": "high destination", "INIT": "configuration source", "RMNCNT": "fixed zero"}},
+    "base_source": {"bits": [35, 31]},
+    "func": {"bits": [30, 28], "commands": {"1": "PUSH", "2": "POP", "4": "INIT", "5": "RMNCNT"}},
+    "status_destination": {"bits": [27, 23]},
+    "data_lane_15_11": {"bits": [15, 11], "roles": {"PUSH": "high source", "POP": "low destination", "INIT": "fixed zero", "RMNCNT": "count destination"}}
+  },
+  "reg5": {
+    "source": "0 is R0, 1..23 are R1..R23, 24..27 are T#1..T#4, 28..31 are U#1..U#4",
+    "destination": "0 and 24..29 are non-writing, 1..23 are R1..R23, 30 pushes U, 31 pushes T"
+  },
+  "ordering": "aq and rl have the same meaning as existing scalar atomic instructions; no far field or new ordering category exists",
+  "scope": "Private, IntraCore, and InterCore use the existing 64-bit Scalar Shareability Carrier around the 48-bit form",
+  "wide_reservations": [
+    {"family": "GQM64B", "mask": "0xf800007f07ff", "match": "0x0800007d000e"}
+  ],
+  "wide_status": "reserved-unimplemented until an eight-word data register group and separate status destination are assigned"
+}

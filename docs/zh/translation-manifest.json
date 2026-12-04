@@ -6,8 +6,12 @@
   "normative_language": "en",
   "pages": {
     "architecture/README.md": {
-      "source_sha256": "40920dc905e6563c0ea6e29bdbe73ad1a23641da99f6a26e7e0ca977cffbe4c7",
-      "translation_sha256": "c9bce2ddbdb47dac936a19eb5d2c1a24a561f15814e9faee3b0c112fd77f084e"
+      "source_sha256": "78fdf3415763dbc120b500eea6f2558a8949acd1db6d6a9b973038dbe94ab9a9",
+      "translation_sha256": "4875e5e8529437b51ed1551d1f018a04eb8839390665b9daae0b1e1b32d21845"
+    },
+    "architecture/gqm-function-encoding.md": {
+      "source_sha256": "c9c6b9af29fe4bd4163a466846131864ecdb561d6db0bb9bed4551e064bef2d7",
+      "translation_sha256": "ae27927672849c47815ba772a56e50221d7323ff71872c99246e0a170fec2fec"
     },
     "architecture/isa-manual/README.md": {
       "source_sha256": "4729f9214f3fd59a90f4fd7a3e3f2dc3a369825261205e60389887545b8301b0",

@@ -1,6 +1,7 @@
 {
   "/": "/zh/",
   "/architecture/README/": "/zh/architecture/README/",
+  "/architecture/gqm-function-encoding/": "/zh/architecture/gqm-function-encoding/",
   "/architecture/isa-manual/README/": "/zh/architecture/isa-manual/README/",
   "/architecture/linx-two-level-block-obsolescence/": "/zh/architecture/linx-two-level-block-obsolescence/",
   "/architecture/research/linx-simt-alt-compiler-gap-analysis/": "/zh/architecture/research/linx-simt-alt-compiler-gap-analysis/",
@@ -1999,6 +2000,7 @@
   "/white_paper_en/chapter7/": "/zh/white_paper_en/chapter7/",
   "/zh/": "/",
   "/zh/architecture/README/": "/architecture/README/",
+  "/zh/architecture/gqm-function-encoding/": "/architecture/gqm-function-encoding/",
   "/zh/architecture/isa-manual/README/": "/architecture/isa-manual/README/",
   "/zh/architecture/linx-two-level-block-obsolescence/": "/architecture/linx-two-level-block-obsolescence/",
   "/zh/architecture/research/linx-simt-alt-compiler-gap-analysis/": "/architecture/research/linx-simt-alt-compiler-gap-analysis/",
