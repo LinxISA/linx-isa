@@ -1,6 +1,6 @@
 # Linx GQM：原位升级 QPUSH 与 QPOP（开发候选）
 
-本版直接修订原 HL.Q 家族。QPUSH 保留 Func=1，改为三个源、一个目的，一次入队一个完整的 16B 元素。QPOP 保留 Func=2，取出相同的两个双字并报告状态。独立 HL.QMT 退出本版；初始化和余量查询使用 Func=4 和 Func=5。这个变化需要软件针对新 ABI 重新汇编。旧机器字在新旧版本间可能具有不同含义。[英文设计](../../architecture/gqm-function-encoding.md) · `isa/candidates/gqm-func-v1/opcodes/lx_hl48.opc`
+本版直接修订原 HL.Q 家族。QPUSH 保留 Func=1，改为三个源、一个目的，一次入队一个完整的 16B 元素。QPOP 保留 Func=2，取出相同的两个双字并报告状态。独立 HL.QMT 退出本版；初始化和余量查询使用 Func=4 和 Func=5。这个变化需要软件针对新 ABI 重新汇编。旧机器字在新旧版本间可能具有不同含义。`isa/candidates/gqm-func-v1/opcodes/lx_hl48.opc`
 
 ## 操作数与效果
 
