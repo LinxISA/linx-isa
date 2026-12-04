@@ -11,7 +11,7 @@
     },
     "architecture/gqm-function-encoding.md": {
       "source_sha256": "a23cc7ce351817b5488baa51647c6e37be4a1728a6e281f205c09d4609978342",
-      "translation_sha256": "26b8ff57f4d05ea41d0090c224fa89a5653dfb49b7d817b9baf9830477e5f813"
+      "translation_sha256": "dc136a1cd426494fd2075086b0e48eac9bcc8dd57b91ae5922b24b59316cc6c7"
     },
     "architecture/isa-manual/README.md": {
       "source_sha256": "4729f9214f3fd59a90f4fd7a3e3f2dc3a369825261205e60389887545b8301b0",
