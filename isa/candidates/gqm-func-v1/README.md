@@ -34,3 +34,23 @@ python3 tools/isa/gqm_func_codec.py encode HL.QPUSH \
   --base 31 --low u#1 --high u#4 --status u --rl --scope inter
 python3 tools/isa/gqm_func_codec.py decode 0x03fd9f7df80e0a1f
 ```
+
+The Sail candidate is composed outside the published `isa/sail` tree. It
+captures Reg5 and T/U operands once, submits a typed backend request carrying
+the existing scope and `aq`/`rl` fields, and publishes status before low/high
+data or the remaining-count result only after completion. The production layer deliberately leaves the memory
+descriptor layout to the backend. Directed tests use a private addressed-memory
+fixture to exercise FIFO, full/empty, alignment/page faults and atomic commit.
+
+```sh
+python3 tools/isa/check_gqm_func_candidate_sail.py
+
+# Retain the exact composed source tree for inspection or another Sail tool.
+python3 tools/isa/check_gqm_func_candidate_sail.py \
+    --export out/gqm-func-v1/sail
+```
+
+Both commands use the Sail version pinned in `isa/sail/toolchain.json`. The export destination must be a fresh directory. Candidate composition injects
+one shared issue-slot guard into temporary copies of the scoped Scalar model,
+so GQM, scoped AMO and T/U rebinding cannot overlap. Published Sail package
+sources remain byte-identical to the baseline.

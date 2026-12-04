@@ -40,4 +40,12 @@ Reg5 sources 0–23 read R0–R23, with R0 returning zero. Sources 24–27 read 
 
 The status code occupies bits 63:62 (success=0, applicable full/empty=1, missing/corrupt=2, reserved=3). Bits 12:0 hold initialized capacity in bytes, free slots after PUSH, occupied slots after POP, or free slots for RMNCNT. Full and empty are completed queue outcomes. On empty POP both data outputs receive zero. A memory fault preserves both halves of the slot, the descriptor and all destinations. Preflight descriptor, low and high accesses before publication. Contention for the final slot allows only one successful insertion of a complete pair.
 
-`isa/candidates/gqm-func-v1/README.md`
+## Sail and verification
+
+The candidate captures Reg5 operands once, propagates scope and ordering to its backend, and retires on completion. The addressed-memory fixture checks independent halves, FIFO wraparound, all-or-nothing publication and queue isolation. Fixture offsets and INIT config do not freeze a guest descriptor ABI. A 64-byte payload still requires eight data words plus separate status binding. Sequential Sail execution covers functional effects and ordering attributes; concurrent memory-system visibility requires a platform test. `isa/candidates/gqm-func-v1/README.md`
+
+```sh
+python3 tools/isa/build_gqm_func_candidate.py --check
+python3 tools/isa/test_gqm_func_candidate.py
+python3 tools/isa/check_gqm_func_candidate_sail.py
+```
