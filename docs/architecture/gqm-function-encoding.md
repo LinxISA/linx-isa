@@ -32,12 +32,12 @@ The 16-byte width is payload per FIFO element. Status is a separate XLEN result.
 
 The machine instruction is six bytes. The existing scalar shareability carrier adds a two-byte prefix: 0x081f for Private, 0x091f for IntraCore, 0x0a1f for InterCore. The scoped machine instruction occupies eight bytes and still operates on a 16-byte element. Use the same shareability domain at both ends, with `.rl` for producer release and `.aq` for consumer acquire. Both bits may be requested together; the bare form sets both to zero. A Tile store retains its own `B.CATR rl` control.
 
-For example, `HL.QPUSH.inter.rl [R2], T#1, U#1, ->u` encodes as `0x03811f7de00e0a1f`. Both data words are taken from the pre-instruction queues. The returned status then becomes the newest U word. [Encoding source](../../isa/candidates/gqm-func-v1/opcodes/lx_hl48.opc)
+For example, `HL.QPUSH.inter.rl [R2], T#1, U#1, ->u` encodes as `0x03811f7de00e0a1f`. Both data words are taken from the pre-instruction queues. The returned status then becomes the newest U word. `isa/candidates/gqm-func-v1/opcodes/lx_hl48.opc`
 
 ## Operand capture, writeback and faults
 
-Reg5 sources 0–23 read R0–R23, with R0 returning zero. Sources 24–27 read T#1–T#4 and 28–31 read U#1–U#4. Destination 0 discards; 1–23 write the named GPR; 24–29 discard; 30 pushes U and 31 pushes T. Check every source before any effect. PUSH snapshots both words even if a source aliases the status destination. For POP, three writes to the same GPR leave high in that register. Three writes to T leave high in T#1, low in T#2 and status in T#3. [Reg5 Sail helpers](../../isa/sail/model/execute/scoped_scalar_queues.sail)
+Reg5 sources 0–23 read R0–R23, with R0 returning zero. Sources 24–27 read T#1–T#4 and 28–31 read U#1–U#4. Destination 0 discards; 1–23 write the named GPR; 24–29 discard; 30 pushes U and 31 pushes T. Check every source before any effect. PUSH snapshots both words even if a source aliases the status destination. For POP, three writes to the same GPR leave high in that register. Three writes to T leave high in T#1, low in T#2 and status in T#3. `isa/sail/model/execute/scoped_scalar_queues.sail`
 
 The status code occupies bits 63:62 (success=0, applicable full/empty=1, missing/corrupt=2, reserved=3). Bits 12:0 hold initialized capacity in bytes, free slots after PUSH, occupied slots after POP, or free slots for RMNCNT. Full and empty are completed queue outcomes. On empty POP both data outputs receive zero. A memory fault preserves both halves of the slot, the descriptor and all destinations. Preflight descriptor, low and high accesses before publication. Contention for the final slot allows only one successful insertion of a complete pair.
 
-[Candidate encoding and verification commands](../../isa/candidates/gqm-func-v1/README.md)
+`isa/candidates/gqm-func-v1/README.md`

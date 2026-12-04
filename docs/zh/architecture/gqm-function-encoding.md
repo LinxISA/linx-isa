@@ -1,6 +1,6 @@
 # Linx GQM：原位升级 QPUSH 与 QPOP（开发候选）
 
-本版直接修订原 HL.Q 家族。QPUSH 保留 Func=1，改为三个源、一个目的，一次入队一个完整的 16B 元素。QPOP 保留 Func=2，取出相同的两个双字并报告状态。独立 HL.QMT 退出本版；初始化和余量查询使用 Func=4 和 Func=5。这个变化需要软件针对新 ABI 重新汇编。旧机器字在新旧版本间可能具有不同含义。[英文设计](../../architecture/gqm-function-encoding.md) · [编码源](../../../isa/candidates/gqm-func-v1/opcodes/lx_hl48.opc)
+本版直接修订原 HL.Q 家族。QPUSH 保留 Func=1，改为三个源、一个目的，一次入队一个完整的 16B 元素。QPOP 保留 Func=2，取出相同的两个双字并报告状态。独立 HL.QMT 退出本版；初始化和余量查询使用 Func=4 和 Func=5。这个变化需要软件针对新 ABI 重新汇编。旧机器字在新旧版本间可能具有不同含义。[英文设计](../../architecture/gqm-function-encoding.md) · `isa/candidates/gqm-func-v1/opcodes/lx_hl48.opc`
 
 ## 操作数与效果
 
@@ -11,7 +11,7 @@
 | 4 | `HL.QINIT [base], config, ->status` | 建立空队列；状态报告容量字节数，等于槽数乘 16 |
 | 5 | `HL.QRMNCNT [base], ->status, count` | 保持队列内容，返回剩余空槽数 |
 
-**复用 Linx `L.CASDP` 的双字数据定义。** 低、高双字分别由独立 Reg5 显式指定；`entry[63:0] = low`，`entry[127:64] = high`。元素首地址存放低字，偏移 8 字节存放高字。QPUSH 的成功条件是有空槽。它只返回队列状态；CASDP 用于条件替换的比较输入和旧值返回属于 CASDP 自己的语义。写入两个双字和推进 tail 构成一次可观察的入队。只对元素做一次 128 位 CAS 仍需解决 tail 的发布和并发消费者的可见性。[Linx 历史 L.CASDP 定义](../isa/inst/misa_l/L.CASDP.md)
+**复用 Linx `L.CASDP` 的双字数据定义。** 低、高双字分别由独立 Reg5 显式指定；`entry[63:0] = low`，`entry[127:64] = high`。元素首地址存放低字，偏移 8 字节存放高字。QPUSH 的成功条件是有空槽。它只返回队列状态；CASDP 用于条件替换的比较输入和旧值返回属于 CASDP 自己的语义。写入两个双字和推进 tail 构成一次可观察的入队。只对元素做一次 128 位 CAS 仍需解决 tail 的发布和并发消费者的可见性。`isa/inst/misa_l/L.CASDP.md`
 
 原提案 #358 的 WSE 请求字为 8B。本次修订把 FIFO 元素明确为 16B，状态字独立于这 16B。若要承载原 WSE 请求，软件与 SA 仍需约定高字的用途。#437 没有给 16B 元素分配正式的 `qdat_size`；测试内存布局只用于验证。[PTO #437](https://github.com/PTO-ISA/pto-spec/issues/437) · [TileOP #358](https://github.com/LinxISA/Linx-TileOP-API/issues/358)
 
@@ -36,4 +36,4 @@
 
 状态字 63:62 为结果，0 表示成功，1 用于满或空，2 用于缺失或损坏，3 保留；12:0 是对应操作的计数。满队列拒绝写入两个半字，空 POP 返回空状态和两个零。描述符、低字、高字须完成故障预检后再发布。即使低字位置可写，只要高字触发页故障，原低字、tail 和状态目的都要保持。POP 故障也须保持 head 和全部目的。
 
-[候选编码与复现命令](../../../isa/candidates/gqm-func-v1/README.md)
+`isa/candidates/gqm-func-v1/README.md`
